@@ -167,7 +167,29 @@ setTimeout(function(){ var p=document.getElementById('preloader'); if(p){p.style
   $('#duyuruListesi').on('click','.ml-news-item',function(){
     var d = MAKERLAB_DUYURULAR.filter(function(x){return x.id==$(this).data('id');}.bind(this))[0];
     $('#dmBaslik').text(d.baslik); $('#dmTarih').text(mlTarih(d.tarih)); $('#dmIcerik').text(d.icerik);
-    $('#dmDosyalar').html(d.dosyalar.length ? '<hr><h6>Ekler</h6>'+d.dosyalar.map(function(f){return '<a class="ml-file '+f.tip+'" href="javascript:;">'+f.ad+'</a>';}).join('') : '');
+    
+var alan = $('#dmDosyalar');
+var dosyalar = d.dosyalar || [];
+
+alan.empty();
+
+if (dosyalar.length > 0) {
+    alan.append('<hr><h6>Ekler</h6>');
+
+    dosyalar.forEach(function(f) {
+        if (!f.veri) return;
+
+        var link = $('<a>')
+            .addClass('ml-file ' + f.tip)
+            .attr('href', f.veri)
+            .attr('download', f.ad)
+            .text(f.ad + ' - İndir');
+
+        alan.append(link);
+        alan.append('<br>');
+    });
+}
+
     $('#duyuruModal').modal('show');
   });
 })();

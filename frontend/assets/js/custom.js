@@ -132,21 +132,41 @@
 	    });
 	});
 
-	function onScroll(event){
-	    var scrollPos = $(document).scrollTop();
-	    $('.nav a').each(function () {
-	        var currLink = $(this);
-	        var refElement = $(currLink.attr("href"));
-	        if (refElement.position().top <= scrollPos && refElement.position().top + refElement.height() > scrollPos) {
-	            $('.nav ul li a').removeClass("active");
-	            currLink.addClass("active");
-	        }
-	        else{
-	            currLink.removeClass("active");
-	        }
-	    });
-	}
+	
+	function onScroll(event) {
+		var scrollPos = $(document).scrollTop();
 
+		$('.nav a').each(function () {
+			var currLink = $(this);
+			var href = currLink.attr("href");
+
+			// Sayfa içi bağlantıları kontrol et
+			if (!href || href.charAt(0) !== '#') {
+				return;
+			}
+
+			var refElement = $(href);
+
+			// Hedef bölüm bulunmuyorsa atla
+			if (!refElement.length || !refElement.position()) {
+				currLink.removeClass("active");
+				return;
+			}
+
+			var position = refElement.position().top;
+			var height = refElement.outerHeight();
+
+			if (position <= scrollPos &&
+				position + height > scrollPos) {
+
+				$('.nav ul li a').removeClass("active");
+				currLink.addClass("active");
+
+			} else {
+				currLink.removeClass("active");
+			}
+		});
+	}
 
 	// Page loading animation
 	$(window).on('load', function() {

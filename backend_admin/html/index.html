@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="tr" class="layout-menu-fixed layout-compact" data-assets-path="../assets/" data-template="vertical-menu-template-free">
 <head>
@@ -13,44 +14,209 @@
 <link rel="stylesheet" href="../assets/css/demo.css" />
 <link rel="stylesheet" href="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
 <link rel="stylesheet" href="../assets/css/makerlab-admin.css" />
-<script>try{if(localStorage.getItem("ml_admin")!=="1")location.replace("giris.html");}catch(e){}</script>
+<script>
+try {
+  if(localStorage.getItem("ml_admin") !== "1") location.replace("giris.html");
+} catch(e) {}
+</script>
 <script src="../assets/vendor/js/helpers.js"></script>
 <script src="../assets/js/config.js"></script>
 </head>
-<body data-sayfa="panel">
-<div class="layout-wrapper layout-content-navbar"><div class="layout-container">
-<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
- <div class="app-brand demo"><a href="index.html" class="app-brand-link"><span class="app-brand-text demo menu-text fw-bold">MakerLab</span></a>
-  <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto" aria-label="Menüyü kapat"><i class="bx bx-chevron-left d-block d-xl-none align-middle"></i></a></div>
- <div class="menu-divider mt-0"></div><div class="menu-inner-shadow"></div>
- <ul class="menu-inner py-1"><li class="menu-item active"><a href="index.html" class="menu-link"><i class="menu-icon tf-icons bx bx-home-smile"></i><div class="text-truncate">Panel</div></a></li><li class="menu-item"><a href="duyurular.html" class="menu-link"><i class="menu-icon tf-icons bx bx-chat"></i><div class="text-truncate">Duyurular</div></a></li><li class="menu-item"><a href="urunler.html" class="menu-link"><i class="menu-icon tf-icons bx bx-store"></i><div class="text-truncate">Ürünler</div></a></li><li class="menu-item"><a href="slider.html" class="menu-link"><i class="menu-icon tf-icons bx bx-layout"></i><div class="text-truncate">Slider yönetimi</div></a></li><li class="menu-item"><a href="mesajlar.html" class="menu-link"><i class="menu-icon tf-icons bx bx-envelope"></i><div class="text-truncate">Mesajlar</div></a></li><li class="menu-header small text-uppercase"><span class="menu-header-text">Site</span></li><li class="menu-item"><a href="../../frontend/index.html" target="_blank" class="menu-link"><i class="menu-icon tf-icons bx bx-grid"></i><div class="text-truncate">Siteyi görüntüle</div></a></li></ul>
-</aside>
-<div class="layout-page">
- <nav class="layout-navbar container-xxl navbar-detached navbar navbar-expand-xl align-items-center bg-navbar-theme" id="layout-navbar">
-  <div class="layout-menu-toggle navbar-nav align-items-xl-center me-4 me-xl-0 d-xl-none"><a class="nav-item nav-link px-0 me-xl-6" href="javascript:void(0)" aria-label="Menüyü aç"><i class="icon-base bx bx-menu icon-md"></i></a></div>
-  <div class="navbar-nav-right d-flex align-items-center justify-content-end" id="navbar-collapse">
-   <h5 class="mb-0 me-auto">Panel</h5>
-   <a class="btn btn-sm btn-outline-primary" href="#" id="cikis"><i class="icon-base bx bx-power-off icon-md me-1"></i>Çıkış</a>
-  </div>
- </nav>
- <div class="content-wrapper"><div class="container-xxl flex-grow-1 container-p-y">
 
-<div class="row g-4 mb-4">
- <div class="col-sm-6 col-xl-3"><div class="card"><div class="card-body"><span class="text-muted">Ürün</span><h2 class="mb-0" id="sUrun">0</h2></div></div></div>
- <div class="col-sm-6 col-xl-3"><div class="card"><div class="card-body"><span class="text-muted">Duyuru</span><h2 class="mb-0" id="sDuyuru">0</h2></div></div></div>
- <div class="col-sm-6 col-xl-3"><div class="card"><div class="card-body"><span class="text-muted">Slider'daki ürün</span><h2 class="mb-0" id="sSlider">0</h2></div></div></div>
- <div class="col-sm-6 col-xl-3"><div class="card"><div class="card-body"><span class="text-muted">Gelen mesaj</span><h2 class="mb-0" id="sMesaj">0</h2></div></div></div>
+<body data-sayfa="panel">
+<div class="layout-wrapper layout-content-navbar">
+<div class="layout-container">
+
+<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+  <div class="app-brand demo">
+    <a href="index.html" class="app-brand-link">
+      <span class="app-brand-text demo menu-text fw-bold">MakerLab</span>
+    </a>
+    <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto" aria-label="Menüyü kapat">
+      <i class="bx bx-chevron-left d-block d-xl-none align-middle"></i>
+    </a>
+  </div>
+
+  <div class="menu-divider mt-0"></div>
+  <div class="menu-inner-shadow"></div>
+
+  <ul class="menu-inner py-1">
+    <li class="menu-item active">
+      <a href="index.html" class="menu-link">
+        <i class="menu-icon tf-icons bx bx-home-smile"></i>
+        <div class="text-truncate">Panel</div>
+      </a>
+    </li>
+    <li class="menu-item">
+      <a href="duyurular.html" class="menu-link">
+        <i class="menu-icon tf-icons bx bx-chat"></i>
+        <div class="text-truncate">Duyurular</div>
+      </a>
+    </li>
+    <li class="menu-item">
+      <a href="urunler.html" class="menu-link">
+        <i class="menu-icon tf-icons bx bx-store"></i>
+        <div class="text-truncate">Ürünler</div>
+      </a>
+    </li>
+    <li class="menu-item">
+      <a href="slider.html" class="menu-link">
+        <i class="menu-icon tf-icons bx bx-layout"></i>
+        <div class="text-truncate">Slider yönetimi</div>
+      </a>
+    </li>
+    <li class="menu-item">
+      <a href="mesajlar.html" class="menu-link">
+        <i class="menu-icon tf-icons bx bx-envelope"></i>
+        <div class="text-truncate">Mesajlar</div>
+      </a>
+    </li>
+    <li class="menu-header small text-uppercase">
+      <span class="menu-header-text">Site</span>
+    </li>
+    <li class="menu-item">
+      <a href="../../frontend/index.html" target="_blank" class="menu-link">
+        <i class="menu-icon tf-icons bx bx-grid"></i>
+        <div class="text-truncate">Siteyi görüntüle</div>
+      </a>
+    </li>
+  </ul>
+</aside>
+
+<div class="layout-page">
+
+  <nav class="layout-navbar container-xxl navbar-detached navbar navbar-expand-xl align-items-center bg-navbar-theme" id="layout-navbar">
+    <div class="layout-menu-toggle navbar-nav align-items-xl-center me-4 me-xl-0 d-xl-none">
+      <a class="nav-item nav-link px-0 me-xl-6" href="javascript:void(0)" aria-label="Menüyü aç">
+        <i class="icon-base bx bx-menu icon-md"></i>
+      </a>
+    </div>
+
+    <div class="navbar-nav-right d-flex align-items-center justify-content-end" id="navbar-collapse">
+      <h5 class="mb-0 me-auto">Panel</h5>
+      <a class="btn btn-sm btn-outline-primary" href="#" id="cikis">
+        <i class="icon-base bx bx-power-off icon-md me-1"></i>Çıkış
+      </a>
+    </div>
+  </nav>
+
+  <div class="content-wrapper">
+    <div class="container-xxl flex-grow-1 container-p-y">
+
+      <!-- İstatistik kartları -->
+      <div class="row g-4 mb-4">
+        <div class="col-sm-6 col-xl-3">
+          <div class="card">
+            <div class="card-body">
+              <span class="text-muted">Ürün</span>
+              <h2 class="mb-0" id="sUrun">0</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+          <div class="card">
+            <div class="card-body">
+              <span class="text-muted">Duyuru</span>
+              <h2 class="mb-0" id="sDuyuru">0</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+          <div class="card">
+            <div class="card-body">
+              <span class="text-muted">Slider'daki ürün</span>
+              <h2 class="mb-0" id="sSlider">0</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+          <div class="card">
+            <div class="card-body">
+              <span class="text-muted">Gelen mesaj</span>
+              <h2 class="mb-0" id="sMesaj">0</h2>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ürün kategorileri grafiği -->
+      <div class="row g-4 mb-4">
+        <div class="col-12">
+          <div class="card">
+            <h5 class="card-header">Ürün Kategorilerine Göre Dağılım</h5>
+            <div class="card-body">
+              <div id="kategoriGrafik"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Aylık duyuru grafiği -->
+      <div class="row g-4 mb-4">
+        <div class="col-12">
+          <div class="card">
+            <h5 class="card-header">Duyuruların Aylara Göre Dağılımı</h5>
+            <div class="card-body">
+              <div id="duyuruGrafik"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Son mesajlar ve hızlı işlemler -->
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="card">
+            <h5 class="card-header">Son mesajlar</h5>
+            <div class="table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Tarih</th>
+                    <th>Tür</th>
+                    <th>Başlık</th>
+                  </tr>
+                </thead>
+                <tbody id="sonMesajlar"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="card">
+            <h5 class="card-header">Hızlı işlemler</h5>
+            <div class="card-body d-grid gap-2">
+              <a class="btn btn-primary" href="duyurular.html">Duyuru ekle</a>
+              <a class="btn btn-outline-primary" href="urunler.html">Ürün ekle</a>
+              <a class="btn btn-outline-primary" href="slider.html">Slider'ı düzenle</a>
+              <a class="btn btn-outline-primary" href="mesajlar.html">Mesajları oku</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <footer class="content-footer footer bg-footer-theme">
+      <div class="container-xxl">
+        <div class="footer-container py-4 text-muted">
+          © 2026 MakerLab yönetim paneli · Şablon: Sneat (ThemeSelection)
+        </div>
+      </div>
+    </footer>
+
+    <div class="content-backdrop fade"></div>
+  </div>
 </div>
-<div class="row g-4">
- <div class="col-lg-8"><div class="card"><h5 class="card-header">Son mesajlar</h5><div class="table-responsive"><table class="table"><thead><tr><th>Tarih</th><th>Tür</th><th>Başlık</th></tr></thead><tbody id="sonMesajlar"></tbody></table></div></div></div>
- <div class="col-lg-4"><div class="card"><h5 class="card-header">Hızlı işlemler</h5><div class="card-body d-grid gap-2">
-  <a class="btn btn-primary" href="duyurular.html">Duyuru ekle</a><a class="btn btn-outline-primary" href="urunler.html">Ürün ekle</a>
-  <a class="btn btn-outline-primary" href="slider.html">Slider'ı düzenle</a><a class="btn btn-outline-primary" href="mesajlar.html">Mesajları oku</a></div></div></div>
 </div>
- </div>
- <footer class="content-footer footer bg-footer-theme"><div class="container-xxl"><div class="footer-container py-4 text-muted">© 2026 MakerLab yönetim paneli · Şablon: Sneat (ThemeSelection)</div></div></footer>
- <div class="content-backdrop fade"></div></div>
-</div></div><div class="layout-overlay layout-menu-toggle"></div></div>
+
+<div class="layout-overlay layout-menu-toggle"></div>
+</div>
+
 <script src="../assets/vendor/libs/jquery/jquery.js"></script>
 <script src="../assets/vendor/libs/popper/popper.js"></script>
 <script src="../assets/vendor/js/bootstrap.js"></script>
@@ -59,5 +225,6 @@
 <script src="../assets/js/main.js"></script>
 <script src="../../frontend/assets/js/data.js"></script>
 <script src="../assets/js/admin.js"></script>
+
 </body>
 </html>
