@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr" class="layout-menu-fixed layout-compact" data-assets-path="../assets/" data-template="vertical-menu-template-free">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+<title>Yönetici girişi | MakerLab Yönetim</title>
+<link rel="icon" type="image/x-icon" href="../assets/img/favicon/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/vendor/fonts/iconify-icons.css" />
+<link rel="stylesheet" href="../assets/vendor/css/core.css" />
+<link rel="stylesheet" href="../assets/css/demo.css" />
+<link rel="stylesheet" href="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+<link rel="stylesheet" href="../assets/css/makerlab-admin.css" />
+
+<script src="../assets/vendor/js/helpers.js"></script>
+<script src="../assets/js/config.js"></script>
+</head>
+<body>
+<main class="ml-giris"><div class="card"><div class="card-body p-4">
+ <h3 class="app-brand-text fw-bold mb-1" style="color:#0B3D2E">MakerLab</h3>
+ <p class="mb-4 text-muted">Yönetim paneline giriş yapın</p>
+ <form id="girisForm" novalidate>
+  <div class="mb-3"><label class="form-label" for="kullanici">Kullanıcı adı</label><input class="form-control" id="kullanici" type="text" autocomplete="username" autofocus></div>
+  <div class="mb-3"><label class="form-label" for="sifre">Şifre</label><input class="form-control" id="sifre" type="password" autocomplete="current-password"></div>
+  <p id="girisHata" class="text-danger" role="alert"></p>
+  <button class="btn btn-primary d-grid w-100" type="submit">Giriş yap</button>
+ </form>
+ <p class="small text-muted mt-3 mb-0">Demo girişi: <strong>admin</strong> / <strong>makerlab123</strong>. Bu ekran yalnızca arayüz tasarımıdır, gerçek güvenlik sağlamaz.</p>
+ <a class="small d-block mt-2" href="../../frontend/index.html">← Siteye dön</a>
+</div></div></main>
+<script>
+document.getElementById('girisForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(document.getElementById('kullanici').value==='admin'&&document.getElementById('sifre').value==='makerlab123'){
+    try{localStorage.setItem('ml_admin','1');}catch(x){}
+    location.href='index.html';
+  }else{document.getElementById('girisHata').textContent='Kullanıcı adı veya şifre hatalı.';}
+});
+</script>
+</body>
+</html>

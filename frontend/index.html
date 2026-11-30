@@ -97,7 +97,7 @@
         <p>ESP32, entegre, sensör ve hazır proje kitleriyle fikirlerinizi çalışan devrelere dönüştüren elektronik mağazası ve atölyesi.</p>
         <ul>
           <li>Kocaeli Üniversitesi Teknoloji Fakültesi yanı, Umuttepe, İzmit / Kocaeli</li>
-          <li>info@makerlab.example</li>
+          <li>hasbekelif237@gmail.com</li>
           <li>0262 000 00 00</li>
         </ul>
       </div>
@@ -108,7 +108,7 @@
     <div class="col-lg-3 col-6"><h4>Kurumsal</h4><ul>
       <li><a href="hakkimizda.html">Hakkımızda</a></li><li><a href="misyon-vizyon.html">Misyon-Vizyon</a></li>
       <li><a href="duyurular.html">Duyurular</a></li><li><a href="iletisim.html">İletişim</a></li>
-      <li><a href="admin/index.html">Yönetici girişi</a></li></ul></div>
+      <li><a href="../backend_admin/html/giris.html">Yönetici girişi</a></li></ul></div>
     <div class="col-lg-3"><h4>Bizi takip edin</h4><ul>
       <li><a href="https://instagram.com">Instagram</a></li><li><a href="https://youtube.com">YouTube</a></li>
       <li><a href="https://github.com">GitHub</a></li><li><a href="https://linkedin.com">LinkedIn</a></li></ul></div>
@@ -147,14 +147,14 @@ setTimeout(function(){ var p=document.getElementById('preloader'); if(p){p.style
    +'<text x="100" y="106" text-anchor="middle" fill="#fff" font-family="Space Grotesk" font-size="16" font-weight="700">'+ad.split(' ')[0]+'</text></svg>';};
 
   // Slider (otomatik, tıklanabilir)
-  $('#slider').html(MAKERLAB_URUNLER.map(function(u){
+  $('#slider').html(MAKERLAB_URUNLER.filter(function(u){return u.slider;}).map(function(u){
     return '<div class="ml-slide"><div class="txt"><h2>'+u.ad+'</h2><p>'+u.ozet+'</p><div class="fiyat">'+mlTL(u.fiyat)+'</div>'
       +'<a class="ml-btn" href="urun-detay.html?id='+u.id+'">Ürünü incele</a></div><a class="chip" href="urun-detay.html?id='+u.id+'" aria-label="'+u.ad+' detayına git">'+chip(u.ad)+'</a></div>';
   }).join(''));
   $('#slider').owlCarousel({items:1,loop:true,autoplay:true,autoplayTimeout:4500,autoplayHoverPause:true,dots:true,nav:false,smartSpeed:600});
 
   // Ürün kartları
-  $('#urunler').html(MAKERLAB_URUNLER.map(function(u){
+  $('#urunler').html(MAKERLAB_URUNLER.filter(function(u){return u.slider;}).map(function(u){
     return '<div class="col-lg-3 col-md-6 mb-4"><a class="ml-card" href="urun-detay.html?id='+u.id+'"><i class="fa '+u.ikon+'" aria-hidden="true"></i>'
       +'<h4>'+u.ad+'</h4><div class="kat">'+u.kat+'</div><div class="p">'+mlTL(u.fiyat)+'</div></a></div>';
   }).join(''));

@@ -1,0 +1,11 @@
+/* Sneat renklerini MakerLab kimliğine uyarlar */
+:root,[data-bs-theme=light]{--bs-primary:#0B3D2E;--bs-primary-rgb:11,61,46;--bs-link-color:#0B3D2E;--bs-link-color-rgb:11,61,46}
+.btn-primary{--bs-btn-bg:#0B3D2E;--bs-btn-border-color:#0B3D2E;--bs-btn-hover-bg:#12503d;--bs-btn-hover-border-color:#12503d;--bs-btn-active-bg:#12503d;--bs-btn-active-border-color:#12503d;--bs-btn-disabled-bg:#0B3D2E;--bs-btn-disabled-border-color:#0B3D2E}
+.btn-outline-primary{--bs-btn-color:#0B3D2E;--bs-btn-border-color:#0B3D2E;--bs-btn-hover-bg:#0B3D2E;--bs-btn-hover-border-color:#0B3D2E;--bs-btn-active-bg:#0B3D2E}
+.bg-menu-theme .menu-inner>.menu-item.active>.menu-link{background:linear-gradient(72deg,#0B3D2E,#3E8E6B)!important;color:#fff!important}
+.bg-menu-theme .menu-inner>.menu-item.active>.menu-link .menu-icon{color:#F2C230}
+.app-brand-text{color:#0B3D2E!important;font-size:1.5rem}
+.form-check-input:checked{background-color:#0B3D2E;border-color:#0B3D2E}
+a:focus-visible,button:focus-visible,.form-control:focus-visible{outline:3px solid #F2C230;outline-offset:2px}
+.ml-giris{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F3F5F1;padding:16px}
+.ml-giris .card{width:100%;max-width:420px}

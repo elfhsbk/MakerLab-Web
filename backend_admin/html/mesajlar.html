@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr" class="layout-menu-fixed layout-compact" data-assets-path="../assets/" data-template="vertical-menu-template-free">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+<title>Gelen mesajlar | MakerLab Yönetim</title>
+<link rel="icon" type="image/x-icon" href="../assets/img/favicon/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/vendor/fonts/iconify-icons.css" />
+<link rel="stylesheet" href="../assets/vendor/css/core.css" />
+<link rel="stylesheet" href="../assets/css/demo.css" />
+<link rel="stylesheet" href="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+<link rel="stylesheet" href="../assets/css/makerlab-admin.css" />
+<script>try{if(localStorage.getItem("ml_admin")!=="1")location.replace("giris.html");}catch(e){}</script>
+<script src="../assets/vendor/js/helpers.js"></script>
+<script src="../assets/js/config.js"></script>
+</head>
+<body data-sayfa="mesajlar">
+<div class="layout-wrapper layout-content-navbar"><div class="layout-container">
+<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+ <div class="app-brand demo"><a href="index.html" class="app-brand-link"><span class="app-brand-text demo menu-text fw-bold">MakerLab</span></a>
+  <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto" aria-label="Menüyü kapat"><i class="bx bx-chevron-left d-block d-xl-none align-middle"></i></a></div>
+ <div class="menu-divider mt-0"></div><div class="menu-inner-shadow"></div>
+ <ul class="menu-inner py-1"><li class="menu-item"><a href="index.html" class="menu-link"><i class="menu-icon tf-icons bx bx-home-smile"></i><div class="text-truncate">Panel</div></a></li><li class="menu-item"><a href="duyurular.html" class="menu-link"><i class="menu-icon tf-icons bx bx-chat"></i><div class="text-truncate">Duyurular</div></a></li><li class="menu-item"><a href="urunler.html" class="menu-link"><i class="menu-icon tf-icons bx bx-store"></i><div class="text-truncate">Ürünler</div></a></li><li class="menu-item"><a href="slider.html" class="menu-link"><i class="menu-icon tf-icons bx bx-layout"></i><div class="text-truncate">Slider yönetimi</div></a></li><li class="menu-item active"><a href="mesajlar.html" class="menu-link"><i class="menu-icon tf-icons bx bx-envelope"></i><div class="text-truncate">Mesajlar</div></a></li><li class="menu-header small text-uppercase"><span class="menu-header-text">Site</span></li><li class="menu-item"><a href="../../frontend/index.html" target="_blank" class="menu-link"><i class="menu-icon tf-icons bx bx-grid"></i><div class="text-truncate">Siteyi görüntüle</div></a></li></ul>
+</aside>
+<div class="layout-page">
+ <nav class="layout-navbar container-xxl navbar-detached navbar navbar-expand-xl align-items-center bg-navbar-theme" id="layout-navbar">
+  <div class="layout-menu-toggle navbar-nav align-items-xl-center me-4 me-xl-0 d-xl-none"><a class="nav-item nav-link px-0 me-xl-6" href="javascript:void(0)" aria-label="Menüyü aç"><i class="icon-base bx bx-menu icon-md"></i></a></div>
+  <div class="navbar-nav-right d-flex align-items-center justify-content-end" id="navbar-collapse">
+   <h5 class="mb-0 me-auto">Gelen mesajlar</h5>
+   <a class="btn btn-sm btn-outline-primary" href="#" id="cikis"><i class="icon-base bx bx-power-off icon-md me-1"></i>Çıkış</a>
+  </div>
+ </nav>
+ <div class="content-wrapper"><div class="container-xxl flex-grow-1 container-p-y">
+
+<div class="card"><div class="card-header d-flex justify-content-between align-items-center"><h5 class="mb-0">Şikayet ve öneriler</h5><button class="btn btn-sm btn-outline-danger" id="hepsiniSil">Hepsini sil</button></div>
+<div class="table-responsive"><table class="table"><thead><tr><th>Tarih</th><th>Tür</th><th>Başlık</th><th>Gönderen</th><th>İşlem</th></tr></thead><tbody id="mTablo"></tbody></table></div></div>
+<div class="modal fade" id="mModal" tabindex="-1" aria-labelledby="mBaslik" aria-hidden="true"><div class="modal-dialog modal-lg"><div class="modal-content">
+ <div class="modal-header"><h5 class="modal-title" id="mBaslik"></h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button></div>
+ <div class="modal-body"><p class="text-muted" id="mKim"></p><p id="mIcerik" style="white-space:pre-wrap"></p></div></div></div></div>
+ </div>
+ <footer class="content-footer footer bg-footer-theme"><div class="container-xxl"><div class="footer-container py-4 text-muted">© 2026 MakerLab yönetim paneli · Şablon: Sneat (ThemeSelection)</div></div></footer>
+ <div class="content-backdrop fade"></div></div>
+</div></div><div class="layout-overlay layout-menu-toggle"></div></div>
+<script src="../assets/vendor/libs/jquery/jquery.js"></script>
+<script src="../assets/vendor/libs/popper/popper.js"></script>
+<script src="../assets/vendor/js/bootstrap.js"></script>
+<script src="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+<script src="../assets/vendor/js/menu.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../../frontend/assets/js/data.js"></script>
+<script src="../assets/js/admin.js"></script>
+</body>
+</html>
