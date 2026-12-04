@@ -186,6 +186,10 @@
             Sepeti Temizle
           </button>
 
+          <button type="button" class="ml-btn mt-2" id="siparisFormunuAc">
+            Siparişi Tamamla
+          </button>
+
           <p class="text-muted mt-3">
             Bu proje kapsamında gerçek ödeme işlemi yapılmamaktadır.
           </p>
@@ -201,6 +205,54 @@
 
   </div>
 </main>
+
+<div class="container mb-5" id="siparisFormu" style="display:none;">
+  <div class="sepet-ozet">
+    <h3 class="mb-4">Teslimat Bilgileri</h3>
+
+    <form id="siparisBilgiFormu">
+      <div class="form-group mb-3">
+        <label for="musteriAd">Ad Soyad</label>
+        <input type="text" class="form-control" id="musteriAd" required>
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="musteriTelefon">Telefon</label>
+        <input type="tel" class="form-control" id="musteriTelefon"
+               placeholder="05XX XXX XX XX" required>
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="musteriEposta">E-posta</label>
+        <input type="email" class="form-control" id="musteriEposta" required>
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="adresIl">İl</label>
+        <input type="text" class="form-control" id="adresIl" required>
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="adresIlce">İlçe</label>
+        <input type="text" class="form-control" id="adresIlce" required>
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="adresDetay">Açık Adres</label>
+        <textarea class="form-control" id="adresDetay"
+                  rows="3" required></textarea>
+      </div>
+
+      <button type="submit" class="ml-btn">
+        Siparişi Onayla
+      </button>
+
+      <button type="button" class="ml-btn mt-2" id="siparisFormunuKapat">
+        Vazgeç
+      </button>
+    </form>
+  </div>
+</div>
 
 <footer>
   <div class="container">
@@ -385,6 +437,126 @@ $(function() {
       ciz();
     }
 
+  });
+
+    // Sipariş formunu aç
+  $('#siparisFormunuAc').on('click', function() {
+    if (sepetOku().length === 0) {
+      alert('Sepetiniz boş. Önce ürün eklemelisiniz.');
+      return;
+    }
+
+    $('#siparisFormu').slideDown();
+    $('html, body').animate({
+      scrollTop: $('#siparisFormu').offset().top - 100
+    }, 400);
+  });
+
+  // Sipariş formunu kapat
+  $('#siparisFormunuKapat').on('click', function() {
+    $('#siparisFormu').slideUp();
+  });
+
+  // Siparişi kaydet
+  $('#siparisBilgiFormu').on('submit', function(e) {
+    e.preventDefault();
+
+    var sepet = sepetOku();
+
+    if (sepet.length === 0) {
+      alert('Sepetiniz boş.');
+      return;
+    }
+
+    var siparisUrunleri = [];
+    var toplam = 0;
+
+    sepet.forEach(function(s) {
+      var urun = urunler.find(function(u) {
+        return u.id === s.id;
+      });
+
+      if (!urun) return;
+
+      var adet = Math.max(1, parseInt(s.adet, 10) || 1);
+
+      siparisUrunleri.push({
+        id: urun.id,
+        ad: urun.ad,
+        adet: adet,
+        fiyat: Number(urun.fiyat)
+      });
+
+      toplam += Number(urun.fiyat) * adet;
+    });
+
+    if (siparisUrunleri.length === 0) {
+      alert('Sepetinizde geçerli ürün bulunamadı.');
+      return;
+    }
+
+    var siparisler = [];
+
+    try {
+      siparisler = JSON.parse(
+        localStorage.getItem('ml_siparisler') || '[]'
+      );
+
+      if (!Array.isArray(siparisler)) {
+        siparisler = [];
+      }
+    } catch (e) {
+      siparisler = [];
+    }
+
+    var siparisId = Date.now();
+    var siparisNo = 'ML-' + siparisId;
+
+    var yeniSiparis = {
+      id: String(siparisId),
+      numara: siparisNo,
+      tarih: new Date().toISOString(),
+
+      musteri: {
+        ad: $('#musteriAd').val().trim(),
+        telefon: $('#musteriTelefon').val().trim(),
+        eposta: $('#musteriEposta').val().trim()
+      },
+
+      adres: {
+        il: $('#adresIl').val().trim(),
+        ilce: $('#adresIlce').val().trim(),
+        detay: $('#adresDetay').val().trim()
+      },
+
+      urunler: siparisUrunleri,
+      toplam: toplam,
+      durum: 'Beklemede'
+    };
+
+    siparisler.push(yeniSiparis);
+
+    try {
+      localStorage.setItem(
+        'ml_siparisler',
+        JSON.stringify(siparisler)
+      );
+    } catch (hata) {
+      alert('Sipariş kaydedilemedi. Tarayıcı depolama alanını kontrol edin.');
+      return;
+    }
+
+    // Sepeti temizle
+    sepetKaydet([]);
+    ciz();
+
+    $('#siparisBilgiFormu')[0].reset();
+    $('#siparisFormu').slideUp();
+
+    alert(
+      'Siparişiniz başarıyla oluşturuldu!\n' +
+      'Sipariş numaranız: ' + siparisNo
+    );
   });
 
   ciz();
