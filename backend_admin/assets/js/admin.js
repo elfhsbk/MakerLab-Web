@@ -79,6 +79,47 @@ function dosyaOku(dosya) {
       grafikHTML || '<p class="text-muted mb-0">Henüz ürün eklenmemiş.</p>'
     );
 
+
+    // Gelen mesajların türlerine göre dağılımı
+    var mesajTurleri = {};
+
+    ms.forEach(function(m) {
+      var tur = m.tur || 'Diğer';
+      mesajTurleri[tur] = (mesajTurleri[tur] || 0) + 1;
+    });
+
+    var mesajHTML = '';
+
+    Object.keys(mesajTurleri).forEach(function(tur) {
+      var sayi = mesajTurleri[tur];
+      var yuzde = ms.length ? (sayi / ms.length) * 100 : 0;
+
+      var renk = tur === 'Şikayet' ? 'bg-danger' : 'bg-success';
+
+      mesajHTML += `
+        <div class="mb-3">
+          <div class="d-flex justify-content-between mb-1">
+            <span>${esc(tur)}</span>
+            <strong>${sayi} mesaj</strong>
+          </div>
+          <div class="progress" style="height: 10px;">
+            <div class="progress-bar ${renk}"
+              role="progressbar"
+              style="width: ${yuzde}%"
+              aria-valuenow="${yuzde}"
+              aria-valuemin="0"
+              aria-valuemax="100">
+            </div>
+          </div>
+        </div>
+      `;
+    });
+
+    $('#mesajGrafik').html(
+      mesajHTML || '<p class="text-muted mb-0">Henüz mesaj bulunmuyor.</p>'
+    );
+
+
     // Duyuruların aylara göre dağılımı
     var aylikDuyurular = {};
 
@@ -133,6 +174,218 @@ function dosyaOku(dosya) {
     $('#sonMesajlar').html(ms.length?ms.slice(0,5).map(function(m){
       return '<tr><td>'+new Date(m.tarih).toLocaleDateString('tr-TR')+'</td><td><span class="badge bg-label-'+(m.tur==='Şikayet'?'danger':'success')+'">'+esc(m.tur)+'</span></td><td>'+esc(m.baslik)+'</td></tr>';
     }).join(''):'<tr><td colspan="3" class="text-center text-muted py-4">Henüz mesaj yok. İletişim formundan gelen şikayet ve öneriler burada görünür.</td></tr>');
+  
+    
+    // Son eklenen ürünleri listele
+    var sonUrunler = MAKERLAB_URUNLER
+      .slice()
+      .sort(function(a, b) {
+        return new Date(b.eklenmeTarihi || 0) -
+               new Date(a.eklenmeTarihi || 0);
+      })
+      .slice(0, 5);
+
+    var urunHTML = '';
+
+    sonUrunler.forEach(function(u) {
+      var tarih = u.eklenmeTarihi
+        ? new Date(u.eklenmeTarihi).toLocaleDateString('tr-TR')
+        : 'Eski kayıt';
+
+      urunHTML += `
+        <tr>
+          <td><strong>${esc(u.ad)}</strong></td>
+          <td>${esc(u.kat)}</td>
+          <td>${mlTL(u.fiyat)}</td>
+          <td>${tarih}</td>
+        </tr>
+      `;
+    });
+
+    $('#sonUrunler').html(
+      urunHTML ||
+      '<tr><td colspan="4" class="text-center text-muted py-4">Henüz ürün eklenmemiş.</td></tr>'
+    );
+
+  }
+
+    /* ---------- SİPARİŞLER ---------- */
+  if (sayfa === 'siparisler') {
+
+    var siparisler = [];
+
+    function siparisleriOku() {
+      try {
+        siparisler = JSON.parse(
+          localStorage.getItem('ml_siparisler') || '[]'
+        );
+
+        if (!Array.isArray(siparisler)) {
+          siparisler = [];
+        }
+      } catch (e) {
+        siparisler = [];
+      }
+    }
+
+    function siparisleriCiz() {
+      siparisleriOku();
+
+      var bekleyen = siparisler.filter(function(s) {
+        return s.durum === 'Beklemede';
+      }).length;
+
+      var hazirlanan = siparisler.filter(function(s) {
+        return s.durum === 'Hazırlanıyor';
+      }).length;
+
+      var tamamlanan = siparisler.filter(function(s) {
+        return s.durum === 'Tamamlandı';
+      }).length;
+
+      $('#toplamSiparis').text(siparisler.length);
+      $('#bekleyenSiparis').text(bekleyen);
+      $('#hazirlananSiparis').text(hazirlanan);
+      $('#tamamlananSiparis').text(tamamlanan);
+
+      var filtre = $('#siparisFiltre').val();
+
+      var liste = siparisler.filter(function(s) {
+        return !filtre || s.durum === filtre;
+      });
+
+      liste.sort(function(a, b) {
+        return new Date(b.tarih || 0) - new Date(a.tarih || 0);
+      });
+
+      if (!liste.length) {
+        $('#siparisTablo').html(
+          '<tr><td colspan="6" class="text-center text-muted py-4">' +
+          'Henüz sipariş bulunmuyor.</td></tr>'
+        );
+        return;
+      }
+
+      $('#siparisTablo').html(liste.map(function(s) {
+        var musteri = s.musteri || {};
+        var numara = s.numara || s.id || 'Belirtilmedi';
+        var tarih = s.tarih
+          ? new Date(s.tarih).toLocaleString('tr-TR')
+          : 'Belirtilmedi';
+
+        var durumlar = [
+          'Beklemede',
+          'Hazırlanıyor',
+          'Kargoya Verildi',
+          'Tamamlandı',
+          'İptal Edildi'
+        ];
+
+        var secenekler = durumlar.map(function(d) {
+          return '<option value="' + d + '"' +
+            (s.durum === d ? ' selected' : '') +
+            '>' + d + '</option>';
+        }).join('');
+
+        return '<tr>' +
+          '<td><strong>' + esc(numara) + '</strong></td>' +
+          '<td class="text-nowrap">' + esc(tarih) + '</td>' +
+          '<td>' + esc(musteri.ad || s.ad || 'Belirtilmedi') + '</td>' +
+          '<td class="text-nowrap">' + mlTL(Number(s.toplam) || 0) + '</td>' +
+          '<td><select class="form-select form-select-sm" ' +
+          'data-durum="' + esc(s.id) + '">' +
+          secenekler +
+          '</select></td>' +
+          '<td><button class="btn btn-sm btn-outline-primary" ' +
+          'data-detay="' + esc(s.id) + '">Detay</button></td>' +
+          '</tr>';
+      }).join(''));
+    }
+
+    // Sipariş detayını aç
+    $('#siparisTablo').on('click', '[data-detay]', function() {
+      var id = $(this).attr('data-detay');
+
+      var s = siparisler.find(function(x) {
+        return String(x.id) === String(id);
+      });
+
+      if (!s) return;
+
+      var musteri = s.musteri || {};
+      var adres = s.adres || {};
+      var urunler = Array.isArray(s.urunler) ? s.urunler : [];
+
+      var urunHTML = urunler.map(function(u) {
+        var adet = Number(u.adet) || 0;
+        var fiyat = Number(u.fiyat) || 0;
+
+        return '<tr>' +
+          '<td>' + esc(u.ad || 'Ürün') + '</td>' +
+          '<td>' + adet + '</td>' +
+          '<td>' + mlTL(fiyat) + '</td>' +
+          '<td>' + mlTL(adet * fiyat) + '</td>' +
+          '</tr>';
+      }).join('');
+
+      $('#siparisModalBaslik').text(
+        'Sipariş #' + (s.numara || s.id)
+      );
+
+      $('#siparisDetay').html(
+        '<h6>Müşteri bilgileri</h6>' +
+        '<p><strong>Ad Soyad:</strong> ' +
+        esc(musteri.ad || s.ad || 'Belirtilmedi') + '</p>' +
+        '<p><strong>E-posta:</strong> ' +
+        esc(musteri.eposta || 'Belirtilmedi') + '</p>' +
+        '<p><strong>Telefon:</strong> ' +
+        esc(musteri.telefon || 'Belirtilmedi') + '</p>' +
+        '<p><strong>Adres:</strong> ' +
+        esc(typeof adres === 'string' ? adres :
+          [adres.il, adres.ilce, adres.detay].filter(Boolean).join(', ') ||
+          'Belirtilmedi') + '</p>' +
+        '<hr><h6>Sipariş ürünleri</h6>' +
+        '<div class="table-responsive"><table class="table">' +
+        '<thead><tr><th>Ürün</th><th>Adet</th>' +
+        '<th>Birim fiyat</th><th>Tutar</th></tr></thead>' +
+        '<tbody>' + urunHTML + '</tbody></table></div>' +
+        '<h5 class="text-end">Toplam: ' +
+        mlTL(Number(s.toplam) || 0) + '</h5>' +
+        '<p><strong>Sipariş durumu:</strong> ' +
+        esc(s.durum || 'Beklemede') + '</p>'
+      );
+
+      bootstrap.Modal.getOrCreateInstance(
+        document.getElementById('siparisModal')
+      ).show();
+    });
+
+    // Sipariş durumunu değiştir
+    $('#siparisTablo').on('change', '[data-durum]', function() {
+      var id = $(this).attr('data-durum');
+      var yeniDurum = $(this).val();
+
+      var siparis = siparisler.find(function(s) {
+        return String(s.id) === String(id);
+      });
+
+      if (!siparis) return;
+
+      var eskiDurum = siparis.durum;
+      siparis.durum = yeniDurum;
+
+      if (kaydet('ml_siparisler', siparisler)) {
+        siparisleriCiz();
+      } else {
+        siparis.durum = eskiDurum;
+        siparisleriCiz();
+      }
+    });
+
+    // Duruma göre filtrele
+    $('#siparisFiltre').on('change', siparisleriCiz);
+
+    siparisleriCiz();
   }
 
   /* ---------- DUYURULAR ---------- */
@@ -288,7 +541,20 @@ $('#dTablo').on('click', '[data-sil]', function() {
       var oz=temiz($('#ozellikler').val()).split(/\n/).map(function(x){return x.trim();}).filter(Boolean);
       var veri={ad:ad,kat:$('#kat').val(),fiyat:fiyat,ikon:$('#ikon').val(),ozet:temiz($('#ozet').val()),aciklama:temiz($('#aciklama').val()),ozellikler:oz,slider:$('#slider').is(':checked')};
       if(uduz){var u=MAKERLAB_URUNLER.filter(function(x){return x.id===uduz;})[0]; $.extend(u,veri);}
-      else{var id=slug(ad)||('urun-'+Date.now()); while(MAKERLAB_URUNLER.some(function(x){return x.id===id;}))id+='-2'; veri.id=id; MAKERLAB_URUNLER.push(veri);}
+      else {
+          var id = slug(ad) || ('urun-' + Date.now());
+
+          while(MAKERLAB_URUNLER.some(function(x) {
+            return x.id === id;
+          })) {
+            id += '-2';
+          }
+
+          veri.id = id;
+          veri.eklenmeTarihi = new Date().toISOString();
+
+          MAKERLAB_URUNLER.push(veri);
+        }
       if(kaydet('ml_urunler',MAKERLAB_URUNLER)){bilgi(uduz?'Ürün güncellendi.':'Ürün eklendi. İlgili kategori sayfasında görünür.');usifirla();uciz();}
     });
     $('#uTablo').on('click','[data-sil]',function(){

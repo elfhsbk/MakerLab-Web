@@ -2377,3 +2377,102 @@ responsive
     opacity: 0;
   }
 }
+
+/* Header kapsayıcısını logo ve menüyü tek satırda tutacak şekilde düzenle */
+.header-area {
+  background-color: #ffffff;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 999;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.header-area .main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  flex-wrap: nowrap; /* Menü öğelerinin alt satıra kaymasını engeller */
+}
+
+/* Menü listesini yatay ve tek satırda hizala */
+.header-area .main-nav .nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 18px; /* Linkler arası boşluk */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Linklerin satır kırmasını önle ve rengini sabitle */
+.header-area .main-nav .nav li a {
+  white-space: nowrap;
+  color: #2a2a2a !important;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 4px;
+  line-height: 1;
+}
+
+.header-area .main-nav .nav li a:hover {
+  color: #164e33 !important; /* Temadaki koyu yeşil tonu */
+}
+
+/* 1. Logo boşluğunu biraz daralt */
+.header-area .main-nav .logo {
+  margin-right: 25px;
+  flex-shrink: 0;
+}
+
+/* 2. Şablonun li etiketlerine verdiği ekstra sağ/sol padding'i sıfırla */
+.header-area .main-nav .nav li {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* 3. Öğeler arası boşluğu ve yazı boyutunu 8 öğeye göre optimize et */
+.header-area .main-nav .nav {
+  margin-left: auto;
+  gap: 14px; /* İsterseniz 12px yapıp daha da rahatlatabilirsiniz */
+}
+
+.header-area .main-nav .nav li a {
+  font-size: 13.5px;
+  padding: 8px 4px !important;
+}
+
+/* 4. Alt okların (Ürünlerimiz, Birimlerimiz) metin hizasında kalmasını garantile */
+.header-area .main-nav .nav li.submenu::after {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  margin-left: 4px;
+  display: inline-block;
+}
+
+/* Açılır menü öğelerini (yazı + ok) tek satırda ve dikey ortalı tut */
+.header-area .main-nav .nav li.submenu {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+}
+
+/* Ok işaretini yazının hemen sağına al ve aşağı düşmesini engelle */
+.header-area .main-nav .nav li.submenu::after {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  transform: none !important;
+  margin-left: 4px;
+  line-height: 1;
+}
+
+/* Alt açılır menünün (ul) hover olduğunda doğru yerden açılmasını sağla */
+.header-area .main-nav .nav li.submenu ul {
+  top: 100%;
+  left: 0;
+}

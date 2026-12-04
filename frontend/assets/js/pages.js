@@ -1,6 +1,35 @@
 $(function(){
   var U=MAKERLAB_URUNLER;
-  function kart(u){return '<div class="col-lg-4 col-md-6 mb-4"><a class="ml-card" href="urun-detay.html?id='+u.id+'"><i class="fa '+u.ikon+'" aria-hidden="true"></i><h4>'+u.ad+'</h4><div class="kat">'+u.ozet+'</div><div class="p">'+mlTL(u.fiyat)+'</div></a></div>';}
+
+  function sepetSayacGuncelle() {
+  var sepet = [];
+
+  try {
+    sepet = JSON.parse(localStorage.getItem('ml_sepet') || '[]');
+  } catch(e) {
+    sepet = [];
+  }
+
+  var toplam = sepet.reduce(function(sayi, urun) {
+    return sayi + (parseInt(urun.adet, 10) || 0);
+  }, 0);
+
+  $('.sepet-sayac').text(toplam);
+}
+
+sepetSayacGuncelle();
+  
+  function kart(u) {
+    return '<div class="col-lg-4 col-md-6 mb-4">' +
+      '<a class="ml-card" href="urun-detay.html?id=' + u.id + '">' +
+        '<img class="ml-card-img" src="' + (u.gorsel || '') + '" alt="' + u.ad + '">' +
+        '<h4>' + u.ad + '</h4>' +
+        '<div class="kat">' + u.ozet + '</div>' +
+        '<div class="p">' + mlTL(u.fiyat) + '</div>' +
+      '</a>' +
+    '</div>';
+  }
+
 
   var kat=$('body').data('kat');
   if(kat){
@@ -21,10 +50,19 @@ $(function(){
     var u=U.filter(function(x){return x.id===id;})[0];
     if(!u){ $('#detay').html('<p>Bu ürün bulunamadı. <a href="urunler-kitler.html">Ürünlere dön</a></p>'); return; }
     document.title=u.ad+' - MakerLab';
-    var paneller={
-      urun:'<div class="ml-chip">'+mlChip(u.ad)+'</div>',
-      kutu:'<ul class="ml-kutu">'+u.ozellikler.map(function(o){return '<li><i class="fa fa-check" aria-hidden="true"></i> '+o+'</li>';}).join('')+'</ul>'
+    
+    var paneller = {
+      urun: '<div class="ml-urun-detay-gorsel">' +
+        '<img src="' + (u.gorsel || '') + '" alt="' + u.ad + '">' +
+        '</div>',
+
+      kutu: '<ul class="ml-kutu">' +
+        u.ozellikler.map(function(o) {
+          return '<li><i class="fa fa-check" aria-hidden="true"></i> ' + o + '</li>';
+        }).join('') +
+        '</ul>'
     };
+
     var goster=function(k){ $('#sahne').html(paneller[k]); $('.ml-thumb').attr('aria-pressed','false').filter('[data-k="'+k+'"]').attr('aria-pressed','true'); };
     $('#detay').html(
       '<div class="col-lg-7"><div class="ml-stage" id="sahne" aria-live="polite"></div>'
@@ -45,10 +83,48 @@ $(function(){
         var n=topla(), sepet=[]; try{sepet=JSON.parse(localStorage.getItem('ml_sepet')||'[]');}catch(e){}
         var var_=sepet.filter(function(x){return x.id===u.id;})[0]; if(var_) var_.adet+=n; else sepet.push({id:u.id,adet:n});
         try{localStorage.setItem('ml_sepet',JSON.stringify(sepet));}catch(e){}
+        sepetSayacGuncelle();
         $('#sepetMesaj').text(n+' adet '+u.ad+' sepete eklendi.');
       });
     var benzer=U.filter(function(x){return x.kat===u.kat&&x.id!==u.id;}).slice(0,3);
     $('#benzer').html(benzer.map(kart).join(''));
     if(!benzer.length) $('#benzerBaslik').hide();
   }
+
+
+  // TÜM ÜRÜNLERDE GENEL ARAMA
+  if($('#genelListe').length){
+    var genelCiz=function(){
+      var q=$('#genelAra').val().toLocaleLowerCase('tr-TR').trim();
+      var k=$('#genelKat').val();
+      var s=$('#genelSirala').val();
+
+      var l=U.filter(function(u){
+        var metin=[
+          u.ad,
+          u.ozet,
+          u.aciklama,
+          u.kat,
+          (u.ozellikler||[]).join(' ')
+        ].join(' ').toLocaleLowerCase('tr-TR');
+
+        return metin.indexOf(q)>-1 && (!k || u.kat===k);
+      });
+
+      if(s==='art') l.sort(function(a,b){return a.fiyat-b.fiyat;});
+      if(s==='azl') l.sort(function(a,b){return b.fiyat-a.fiyat;});
+
+      $('#genelListe').html(
+        l.length
+          ? l.map(kart).join('')
+          : '<div class="col-12"><p>Aramanızla eşleşen ürün bulunamadı.</p></div>'
+      );
+
+      $('#genelSayi').text(l.length+' ürün bulundu');
+    };
+
+    $('#genelAra,#genelKat,#genelSirala').on('input change',genelCiz);
+    genelCiz();
+  }
+
 });

@@ -103,3 +103,52 @@ footer h4,footer a{color:#fff}
 .ml-grafik p{font-size:13px;color:#4c5f56;margin-bottom:14px}
 .ml-cv{position:relative;height:320px}
 .ml-not{font-size:13px;color:#4c5f56;margin-top:24px}
+
+
+/* Ürün kartı görselleri */
+.ml-card-img {
+  width: 100%;
+  height: 210px;
+  object-fit: contain;
+  padding: 12px;
+  background: #fff;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+
+/* Ürün detay görseli */
+.ml-urun-detay-gorsel {
+  width: 100%;
+  min-height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 12px;
+  padding: 25px;
+}
+
+.ml-urun-detay-gorsel img {
+  width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+}
+
+/* Ana sayfa slider ürün görselleri */
+.ml-slider-gorsel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 16px;
+  padding: 25px;
+  overflow: hidden;
+}
+
+.ml-slider-gorsel img {
+  width: 100%;
+  max-width: 420px;
+  height: 350px;
+  object-fit: contain;
+}

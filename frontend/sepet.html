@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alışveriş Sepetim - MakerLab</title>
+
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/font-awesome.css">
+  <link rel="stylesheet" href="assets/css/templatemo-hexashop.css">
+  <link rel="stylesheet" href="assets/css/makerlab.css">
+
+  <style>
+    .sepet-alan {
+      padding: 150px 0 80px;
+      min-height: 65vh;
+    }
+
+    .sepet-baslik {
+      margin-bottom: 30px;
+      font-weight: 700;
+    }
+
+    .sepet-urun {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 20px;
+      margin-bottom: 15px;
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 12px;
+    }
+
+    .sepet-urun img {
+      width: 110px;
+      height: 110px;
+      object-fit: contain;
+      background: #fff;
+    }
+
+    .sepet-urun-bilgi {
+      flex: 1;
+    }
+
+    .sepet-urun-bilgi h4 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .sepet-fiyat {
+      font-weight: 700;
+      color: #12503d;
+    }
+
+    .sepet-adet {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .sepet-adet button,
+    .sepet-sil {
+      border: 1px solid #ddd;
+      background: #fff;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .sepet-adet button:hover,
+    .sepet-sil:hover {
+      background: #12503d;
+      color: #fff;
+    }
+
+    .sepet-adet span {
+      min-width: 25px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .sepet-sil {
+      color: #c0392b;
+    }
+
+    .sepet-ozet {
+      background: #f8f8f8;
+      padding: 25px;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+
+    .sepet-toplam {
+      font-size: 24px;
+      font-weight: 700;
+      color: #12503d;
+      margin: 15px 0;
+    }
+
+    .sepet-bos {
+      text-align: center;
+      padding: 60px 20px;
+      background: #f8f8f8;
+      border-radius: 12px;
+    }
+
+    .sepet-bos i {
+      font-size: 55px;
+      color: #aaa;
+      margin-bottom: 20px;
+    }
+
+    @media(max-width: 576px) {
+      .sepet-urun {
+        flex-wrap: wrap;
+      }
+
+      .sepet-urun img {
+        width: 85px;
+        height: 85px;
+      }
+
+      .sepet-sil {
+        margin-left: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="header-area header-sticky">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <nav class="main-nav">
+          <a href="index.html" class="logo">
+            <span class="ml-logo">Maker<b>Lab</b></span>
+          </a>
+
+          <ul class="nav">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="urun-ara.html">Ürünlerimiz</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+            <li>
+                <a href="sepet.html" class="active">
+                    <i class="fa fa-shopping-basket"></i>
+                    Sepetim (<span class="sepet-sayac">0</span>)
+                </a>
+            </li>
+          </ul>
+
+          <a class="menu-trigger"><span>Menü</span></a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="sepet-alan">
+  <div class="container">
+
+    <h2 class="sepet-baslik">Alışveriş Sepetim</h2>
+
+    <div class="row">
+      <div class="col-lg-8">
+        <div id="sepetListe"></div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="sepet-ozet" id="sepetOzet">
+          <h4>Sipariş Özeti</h4>
+          <hr>
+
+          <p>Ürün sayısı: <strong id="urunSayisi">0</strong></p>
+
+          <div class="sepet-toplam">
+            Toplam: <span id="genelToplam">0 TL</span>
+          </div>
+
+          <button type="button" class="ml-btn" id="sepetiTemizle">
+            Sepeti Temizle
+          </button>
+
+          <p class="text-muted mt-3">
+            Bu proje kapsamında gerçek ödeme işlemi yapılmamaktadır.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <a href="urun-ara.html" class="ml-btn">
+        Alışverişe Devam Et
+      </a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12">
+        <h4>MakerLab</h4>
+        <p>© 2026 MakerLab. Tüm hakları saklıdır.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/jquery-2.1.0.min.js"></script>
+<script src="assets/js/bootstrap.min.js"></script>
+<script src="assets/js/data.js"></script>
+
+<script>
+$(function() {
+
+  var urunler = MAKERLAB_URUNLER;
+
+  function sepetOku() {
+    try {
+      return JSON.parse(localStorage.getItem('ml_sepet') || '[]');
+    } catch(e) {
+      return [];
+    }
+  }
+
+  function sepetKaydet(sepet) {
+    localStorage.setItem('ml_sepet', JSON.stringify(sepet));
+  }
+
+  function sepetSayacGuncelle(sepet) {
+  var toplamAdet = sepet.reduce(function(toplam, urun) {
+    return toplam + (parseInt(urun.adet, 10) || 0);
+  }, 0);
+
+  $('.sepet-sayac').text(toplamAdet);
+}
+
+  function para(fiyat) {
+    return typeof mlTL === 'function'
+      ? mlTL(fiyat)
+      : fiyat.toLocaleString('tr-TR') + ' TL';
+  }
+
+  function ciz() {
+
+    var sepet = sepetOku();
+    var liste = $('#sepetListe');
+
+    liste.empty();
+
+    var toplam = 0;
+    var adetToplam = 0;
+
+    sepet = sepet.filter(function(s) {
+      return urunler.some(function(u) {
+        return u.id === s.id;
+      });
+    });
+
+    sepetKaydet(sepet);
+    sepetSayacGuncelle(sepet);
+
+    if(sepet.length === 0) {
+
+      liste.html(
+        '<div class="sepet-bos">' +
+          '<i class="fa fa-shopping-cart"></i>' +
+          '<h3>Sepetiniz şu anda boş.</h3>' +
+          '<p>Ürünlerimizi inceleyerek alışverişe başlayabilirsiniz.</p>' +
+          '<a href="urun-ara.html" class="ml-btn">Ürünleri İncele</a>' +
+        '</div>'
+      );
+
+      $('#sepetOzet').hide();
+      $('#urunSayisi').text(0);
+      $('#genelToplam').text(para(0));
+
+      return;
+    }
+
+    $('#sepetOzet').show();
+
+    sepet.forEach(function(s) {
+
+      var u = urunler.filter(function(x) {
+        return x.id === s.id;
+      })[0];
+
+      if(!u) return;
+
+      var adet = Math.max(1, parseInt(s.adet, 10) || 1);
+      var araToplam = u.fiyat * adet;
+
+      toplam += araToplam;
+      adetToplam += adet;
+
+      liste.append(
+        '<div class="sepet-urun" data-id="' + u.id + '">' +
+
+          '<img src="' + (u.gorsel || '') + '" alt="' + u.ad + '">' +
+
+          '<div class="sepet-urun-bilgi">' +
+            '<h4>' + u.ad + '</h4>' +
+            '<p class="sepet-fiyat">' + para(u.fiyat) + '</p>' +
+
+            '<div class="sepet-adet">' +
+              '<button type="button" class="azalt" aria-label="Adedi azalt">−</button>' +
+              '<span>' + adet + '</span>' +
+              '<button type="button" class="artir" aria-label="Adedi artır">+</button>' +
+            '</div>' +
+
+            '<p class="mt-2">Ara toplam: <strong>' + para(araToplam) + '</strong></p>' +
+          '</div>' +
+
+          '<button type="button" class="sepet-sil" aria-label="Ürünü sil">' +
+            '<i class="fa fa-trash"></i> Sil' +
+          '</button>' +
+
+        '</div>'
+      );
+
+    });
+
+    $('#urunSayisi').text(adetToplam);
+    $('#genelToplam').text(para(toplam));
+  }
+
+  // Ürün adedini azalt
+  $('#sepetListe').on('click', '.azalt', function() {
+
+    var id = $(this).closest('.sepet-urun').data('id');
+    var sepet = sepetOku();
+
+    sepet.forEach(function(s) {
+      if(s.id === id && s.adet > 1) {
+        s.adet--;
+      }
+    });
+
+    sepetKaydet(sepet);
+    ciz();
+  });
+
+  // Ürün adedini artır
+  $('#sepetListe').on('click', '.artir', function() {
+
+    var id = $(this).closest('.sepet-urun').data('id');
+    var sepet = sepetOku();
+
+    sepet.forEach(function(s) {
+      if(s.id === id) {
+        s.adet++;
+      }
+    });
+
+    sepetKaydet(sepet);
+    ciz();
+  });
+
+  // Ürünü sepetten sil
+  $('#sepetListe').on('click', '.sepet-sil', function() {
+
+    var id = $(this).closest('.sepet-urun').data('id');
+
+    var sepet = sepetOku().filter(function(s) {
+      return s.id !== id;
+    });
+
+    sepetKaydet(sepet);
+    ciz();
+  });
+
+  // Sepetin tamamını temizle
+  $('#sepetiTemizle').on('click', function() {
+
+    if(confirm('Sepetinizdeki tüm ürünleri silmek istiyor musunuz?')) {
+      sepetKaydet([]);
+      ciz();
+    }
+
+  });
+
+  ciz();
+
+});
+</script>
+
+</body>
+</html>
