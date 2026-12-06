@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sipariş Takibi - MakerLab</title>
+
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/font-awesome.css">
+  <link rel="stylesheet" href="assets/css/templatemo-hexashop.css">
+  <link rel="stylesheet" href="assets/css/makerlab.css">
+
+  <style>
+    .takip-alan {
+      padding: 150px 0 80px;
+      min-height: 65vh;
+    }
+
+    .takip-kutu {
+      max-width: 850px;
+      margin: auto;
+      padding: 35px;
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 12px;
+    }
+
+    .takip-sonuc {
+      display: none;
+      margin-top: 25px;
+      padding: 20px;
+      background: #f8f8f8;
+      border-radius: 10px;
+    }
+
+    .takip-durum {
+      display: inline-block;
+      padding: 8px 15px;
+      border-radius: 20px;
+      background: #e8f5ee;
+      color: #12503d;
+      font-weight: 700;
+    }
+
+    .takip-hata {
+      display: none;
+      margin-top: 15px;
+      color: #c0392b;
+    }
+
+    /* Sipariş aşamaları */
+    .siparis-asamalari {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      margin-top: 35px;
+      gap: 8px;
+    }
+
+    .siparis-asamalari::before {
+      content: "";
+      position: absolute;
+      top: 16px;
+      left: 10%;
+      right: 10%;
+      height: 4px;
+      background: #ddd;
+      z-index: 0;
+    }
+
+    .siparis-asama {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      text-align: center;
+      font-size: 12px;
+      color: #888;
+    }
+
+    .siparis-asama .daire {
+      width: 35px;
+      height: 35px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: #ddd;
+      color: #777;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .siparis-asama.tamamlandi .daire,
+    .siparis-asama.aktif .daire {
+      background: #12503d;
+      color: #fff;
+    }
+
+    .siparis-asama.tamamlandi,
+    .siparis-asama.aktif {
+      color: #12503d;
+      font-weight: 700;
+    }
+
+    .siparis-iptal {
+      display: none;
+      margin-top: 25px;
+      padding: 15px;
+      background: #fdecea;
+      color: #b42318;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .takip-urunler {
+      margin-top: 30px;
+    }
+
+    .takip-urunler table {
+      background: #fff;
+    }
+
+    .takip-urunler th,
+    .takip-urunler td {
+      vertical-align: middle;
+    }
+
+    @media(max-width: 576px) {
+      .takip-kutu {
+        padding: 20px;
+      }
+
+      .siparis-asama {
+        font-size: 10px;
+      }
+
+      .siparis-asama .daire {
+        width: 30px;
+        height: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="header-area header-sticky">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <nav class="main-nav">
+          <a href="index.html" class="logo">
+            <span class="ml-logo">Maker<b>Lab</b></span>
+          </a>
+
+          <ul class="nav">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="urun-ara.html">Ürünlerimiz</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+            <li><a href="sepet.html">Sepetim</a></li>
+            <li><a href="siparis-takip.html" class="active">Sipariş Takibi</a></li>
+          </ul>
+
+          <a class="menu-trigger"><span>Menü</span></a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="takip-alan">
+  <div class="container">
+    <div class="takip-kutu">
+
+      <h2 class="mb-3">Sipariş Takibi</h2>
+
+      <p class="text-muted">
+        Sipariş numaranızı girerek siparişinizin güncel durumunu öğrenebilirsiniz.
+      </p>
+
+      <form id="takipFormu">
+        <div class="form-group mb-3">
+          <label for="siparisNo">Sipariş Numarası</label>
+          <input
+            type="text"
+            class="form-control"
+            id="siparisNo"
+            placeholder="Örnek: ML-123456789"
+            required
+          >
+        </div>
+
+        <button type="submit" class="ml-btn">
+          Siparişimi Sorgula
+        </button>
+      </form>
+
+      <div class="takip-hata" id="takipHata">
+        Bu sipariş numarasıyla eşleşen bir sipariş bulunamadı.
+      </div>
+
+      <div class="takip-sonuc" id="takipSonuc">
+
+        <h4>Sipariş Bilgileri</h4>
+        <hr>
+
+        <p><strong>Sipariş No:</strong> <span id="sonucNo"></span></p>
+        <p><strong>Tarih:</strong> <span id="sonucTarih"></span></p>
+        <p><strong>Ad Soyad:</strong> <span id="sonucAd"></span></p>
+        <p><strong>Toplam:</strong> <span id="sonucToplam"></span></p>
+
+        <p><strong>Sipariş Durumu:</strong></p>
+        <span class="takip-durum" id="sonucDurum"></span>
+
+        <!-- Sipariş aşamaları -->
+        <div class="siparis-asamalari" id="siparisAsamalari">
+
+          <div class="siparis-asama" data-asama="0">
+            <div class="daire">1</div>
+            Beklemede
+          </div>
+
+          <div class="siparis-asama" data-asama="1">
+            <div class="daire">2</div>
+            Hazırlanıyor
+          </div>
+
+          <div class="siparis-asama" data-asama="2">
+            <div class="daire">3</div>
+            Kargoya Verildi
+          </div>
+
+          <div class="siparis-asama" data-asama="3">
+            <div class="daire">4</div>
+            Tamamlandı
+          </div>
+
+        </div>
+
+        <!-- İptal mesajı -->
+        <div class="siparis-iptal" id="siparisIptal">
+          <i class="fa fa-times-circle"></i>
+          Bu sipariş iptal edilmiştir.
+        </div>
+
+        <!-- Sipariş edilen ürünler -->
+        <div class="takip-urunler" id="takipUrunAlani">
+          <hr>
+
+          <h5 class="mb-3">Sipariş Edilen Ürünler</h5>
+
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>Ürün</th>
+                  <th>Adet</th>
+                  <th>Birim Fiyat</th>
+                  <th>Toplam</th>
+                </tr>
+              </thead>
+
+              <tbody id="takipUrunListesi"></tbody>
+
+              <tfoot>
+                <tr>
+                  <th colspan="3" class="text-right">Genel Toplam</th>
+                  <th id="takipGenelToplam">0 TL</th>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12">
+        <h4>MakerLab</h4>
+        <p>© 2026 MakerLab. Tüm hakları saklıdır.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/jquery-2.1.0.min.js"></script>
+<script src="assets/js/bootstrap.min.js"></script>
+
+<script>
+$(function() {
+
+  $('#takipFormu').on('submit', function(e) {
+    e.preventDefault();
+
+    var girilenNo = $('#siparisNo').val().trim().toLowerCase();
+    var siparisler = [];
+
+    try {
+      siparisler = JSON.parse(
+        localStorage.getItem('ml_siparisler') || '[]'
+      );
+
+      if (!Array.isArray(siparisler)) {
+        siparisler = [];
+      }
+    } catch(e) {
+      siparisler = [];
+    }
+
+    var siparis = siparisler.find(function(s) {
+      return String(s.numara || '').toLowerCase() === girilenNo;
+    });
+
+    $('#takipHata').hide();
+    $('#takipSonuc').hide();
+
+    if (!siparis) {
+      $('#takipHata').show();
+      return;
+    }
+
+    var musteri = siparis.musteri || {};
+
+    // Sipariş bilgileri
+    $('#sonucNo').text(siparis.numara || '');
+
+    $('#sonucTarih').text(
+      siparis.tarih
+        ? new Date(siparis.tarih).toLocaleString('tr-TR')
+        : 'Belirtilmedi'
+    );
+
+    $('#sonucAd').text(musteri.ad || 'Belirtilmedi');
+
+    $('#sonucToplam').text(
+      Number(siparis.toplam || 0).toLocaleString('tr-TR') + ' TL'
+    );
+
+    $('#takipGenelToplam').text(
+      Number(siparis.toplam || 0).toLocaleString('tr-TR') + ' TL'
+    );
+
+    // Sipariş ürünlerini göster
+    var siparisUrunleri = Array.isArray(siparis.urunler)
+      ? siparis.urunler
+      : [];
+
+    $('#takipUrunListesi').empty();
+
+    siparisUrunleri.forEach(function(urun) {
+      var adet = Number(urun.adet) || 0;
+      var fiyat = Number(urun.fiyat) || 0;
+      var araToplam = adet * fiyat;
+
+      var satir = $('<tr>');
+
+      $('<td>').text(urun.ad || 'Ürün').appendTo(satir);
+      $('<td>').text(adet).appendTo(satir);
+
+      $('<td>').text(
+        fiyat.toLocaleString('tr-TR') + ' TL'
+      ).appendTo(satir);
+
+      $('<td>').text(
+        araToplam.toLocaleString('tr-TR') + ' TL'
+      ).appendTo(satir);
+
+      $('#takipUrunListesi').append(satir);
+    });
+
+    if (siparisUrunleri.length === 0) {
+      $('#takipUrunListesi').html(
+        '<tr><td colspan="4" class="text-center">' +
+        'Ürün bilgisi bulunamadı.</td></tr>'
+      );
+    }
+
+    // Sipariş durumu
+    var durumlar = [
+      'Beklemede',
+      'Hazırlanıyor',
+      'Kargoya Verildi',
+      'Tamamlandı'
+    ];
+
+    var durum = siparis.durum || 'Beklemede';
+
+    $('#sonucDurum').text(durum);
+
+    if (durum === 'İptal Edildi') {
+      $('#siparisAsamalari').hide();
+      $('#siparisIptal').show();
+
+      $('#sonucDurum').css({
+        background: '#fdecea',
+        color: '#b42318'
+      });
+
+    } else {
+      $('#siparisIptal').hide();
+      $('#siparisAsamalari').show();
+
+      $('#sonucDurum').css({
+        background: '#e8f5ee',
+        color: '#12503d'
+      });
+
+      var aktifIndex = durumlar.indexOf(durum);
+
+      $('.siparis-asama').each(function() {
+        var index = Number($(this).attr('data-asama'));
+
+        $(this).removeClass('tamamlandi aktif');
+
+        if (aktifIndex >= 0 && index < aktifIndex) {
+          $(this).addClass('tamamlandi');
+        } else if (index === aktifIndex) {
+          $(this).addClass('aktif');
+        }
+      });
+    }
+
+    $('#takipSonuc').slideDown();
+  });
+
+});
+</script>
+
+</body>
+</html>

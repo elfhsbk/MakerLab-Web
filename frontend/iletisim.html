@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="MakerLab: ESP32, entegre, sensör ve hazır proje kiti mağazası">
+  <meta name="author" content="Elif">
+  <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700|Space+Grotesk:500,700&display=swap" rel="stylesheet">
+  <title>İletişim - MakerLab</title>
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/font-awesome.css">
+  <link rel="stylesheet" href="assets/css/templatemo-hexashop.css">
+  <link rel="stylesheet" href="assets/css/owl-carousel.css">
+  <link rel="stylesheet" href="assets/css/lightbox.css">
+  <link rel="stylesheet" href="assets/css/makerlab.css">
+</head>
+<body >
+<a class="skip-link" href="#icerik">İçeriğe geç</a>
+<div id="preloader"><div class="jumper"><div></div><div></div><div></div></div></div>
+
+<!-- ===== HEADER (tüm sayfalarda birebir aynı) ===== -->
+<header class="header-area header-sticky">
+  <div class="container"><div class="row"><div class="col-12">
+    <nav class="main-nav" aria-label="Ana menü">
+      <a href="index.html" class="logo"><span class="ml-logo">Maker<b>Lab</b></span></a>
+      <ul class="nav">
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li class="submenu">
+          <a href="javascript:;">Ürünlerimiz</a>
+          <ul>
+            <li><a href="urunler-esp32.html">ESP32 ve Mikrodenetleyiciler</a></li>
+            <li><a href="urunler-sensorler.html">Sensörler ve Modüller</a></li>
+            <li><a href="urunler-entegreler.html">Entegreler</a></li>
+            <li><a href="urunler-kitler.html">Hazır Proje Kitleri</a></li>
+          </ul>
+        </li>
+        <li class="submenu">
+          <a href="javascript:;">Birimlerimiz</a>
+          <ul>
+            <li><a href="birim-arge.html">Ar-Ge Atölyesi</a></li>
+            <li><a href="birim-egitim.html">Eğitim Laboratuvarı</a></li>
+            <li><a href="birim-destek.html">Teknik Destek</a></li>
+          </ul>
+        </li>
+        <li><a href="hakkimizda.html">Hakkımızda</a></li>
+        <li><a href="misyon-vizyon.html">Misyon-Vizyon</a></li>
+        <li><a href="sayilarla-makerlab.html">Sayılarla MakerLab</a></li>
+        <li><a href="iletisim.html" class="active">İletişim</a></li>
+      </ul>
+      <a class="menu-trigger"><span>Menü</span></a>
+    </nav>
+  </div></div></div>
+</header>
+
+<main id="icerik">
+<div class="page-heading" id="top"><div class="container"><div class="row"><div class="col-lg-12"><div class="inner-content">
+<h2>İletişim</h2><span>Sorularınız, önerileriniz ve şikayetleriniz için buradayız</span></div></div></div></div></div>
+<section class="ml-section"><div class="container">
+<div class="row ml-iletisim">
+ <div class="col-lg-6 mb-4">
+  <div class="ml-harita"><iframe title="MakerLab konumu, Google Haritalar" src="https://www.google.com/maps?q=Kocaeli+%C3%9Cniversitesi+Umuttepe+Kamp%C3%BCs%C3%BC&amp;output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  <div class="ml-kutu-bilgi mt-3">
+   <p class="mb-1"><strong>Adres:</strong> Kocaeli Üniversitesi Teknoloji Fakültesi yanı, Umuttepe, İzmit / Kocaeli</p>
+   <p class="mb-1"><strong>Telefon:</strong> 0262 000 00 00</p>
+   <p class="mb-1"><strong>E-posta:</strong> <a href="mailto:hasbekelif237@gmail.com">hasbekelif237@gmail.com</a></p>
+   <p class="mb-0"><strong>Çalışma saatleri:</strong> Hafta içi 09:00-18:00, Cumartesi 10:00-16:00</p>
+  </div>
+ </div>
+ <div class="col-lg-6">
+  <h2 style="font-size:28px;color:var(--pcb);margin-bottom:6px">Şikayet ve öneri formu</h2>
+  <p>Mesajınız müşteri ilişkileri temsilcimize e-posta olarak iletilir.</p>
+  <form id="sikayet" novalidate>
+   <div class="row">
+    <div class="col-md-6"><label for="ad">Adınız</label><input id="ad" class="form-control" type="text" autocomplete="name"></div>
+    <div class="col-md-6"><label for="eposta">E-posta adresiniz</label><input id="eposta" class="form-control" type="email" autocomplete="email"></div>
+   </div>
+   <label for="tur">Mesaj türü</label>
+   <select id="tur" class="form-control"><option>Şikayet</option><option>Öneri</option></select>
+   <label for="baslik">Başlık <span aria-hidden="true">*</span></label>
+   <input id="baslik" class="form-control" type="text" required>
+   <label for="mesaj">İçerik <span aria-hidden="true">*</span></label>
+   <textarea id="mesaj" class="form-control" rows="6" required></textarea>
+   <p id="hata" class="text-danger" role="alert"></p>
+   <button type="submit" class="ml-btn">Gönder</button>
+   <p id="formMesaj" role="status" class="ml-mesaj"></p>
+  </form>
+ </div>
+</div></div></section>
+</main>
+
+<!-- ===== FOOTER (tüm sayfalarda birebir aynı) ===== -->
+<footer>
+  <div class="container"><div class="row">
+    <div class="col-lg-4">
+      <div class="first-item">
+        <h4 class="ml-display">MakerLab</h4>
+        <p>ESP32, entegre, sensör ve hazır proje kitleriyle fikirlerinizi çalışan devrelere dönüştüren elektronik mağazası ve atölyesi.</p>
+        <ul>
+          <li>Kocaeli Üniversitesi Teknoloji Fakültesi yanı, Umuttepe, İzmit / Kocaeli</li>
+          <li>hasbekelif237@gmail.com</li>
+          <li>0262 000 00 00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col-lg-2 col-6"><h4>Ürünlerimiz</h4><ul>
+      <li><a href="urunler-esp32.html">ESP32</a></li><li><a href="urunler-sensorler.html">Sensörler</a></li>
+      <li><a href="urunler-entegreler.html">Entegreler</a></li><li><a href="urunler-kitler.html">Proje kitleri</a></li></ul></div>
+    <div class="col-lg-3 col-6"><h4>Kurumsal</h4><ul>
+      <li><a href="hakkimizda.html">Hakkımızda</a></li><li><a href="misyon-vizyon.html">Misyon-Vizyon</a></li>
+      <li><a href="duyurular.html">Duyurular</a></li><li><a href="iletisim.html">İletişim</a></li>
+      <li><a href="../backend_admin/html/giris.html">Yönetici girişi</a></li></ul></div>
+    <div class="col-lg-3"><h4>Bizi takip edin</h4><ul>
+      <li><a href="https://instagram.com">Instagram</a></li><li><a href="https://youtube.com">YouTube</a></li>
+      <li><a href="https://github.com">GitHub</a></li><li><a href="https://linkedin.com">LinkedIn</a></li></ul></div>
+    <div class="col-lg-12"><div class="under-footer">
+      <p>© 2026 MakerLab. Tüm hakları saklıdır.<br>Web tasarım: Elif | Şablon: TemplateMo Hexashop</p>
+    </div></div>
+  </div></div>
+</footer>
+
+<script src="assets/js/jquery-2.1.0.min.js"></script>
+<script src="assets/js/popper.js"></script>
+<script src="assets/js/bootstrap.min.js"></script>
+<script src="assets/js/owl-carousel.js"></script>
+<script src="assets/js/accordions.js"></script>
+<script src="assets/js/datepicker.js"></script>
+<script src="assets/js/scrollreveal.min.js"></script>
+<script src="assets/js/waypoints.min.js"></script>
+<script src="assets/js/jquery.counterup.min.js"></script>
+<script src="assets/js/imgfix.min.js"></script>
+<script src="assets/js/slick.js"></script>
+<script src="assets/js/lightbox.js"></script>
+<script src="assets/js/isotope.js"></script>
+<script src="assets/js/custom.js"></script>
+<script src="assets/js/data.js"></script>
+<script>
+$(document).off('scroll');
+setTimeout(function(){var p=document.getElementById('preloader');if(p){p.style.display='none';}},2500);
+</script>
+<script>
+$('#sikayet').on('submit',function(e){
+  e.preventDefault();
+  var baslik=$.trim($('#baslik').val()), mesaj=$.trim($('#mesaj').val());
+  if(!baslik||!mesaj){$('#hata').text('Başlık ve içerik alanlarını doldurun.');return;}
+  $('#hata').text('');
+  var k={tarih:new Date().toISOString(),ad:$('#ad').val(),eposta:$('#eposta').val(),tur:$('#tur').val(),baslik:baslik,icerik:mesaj};
+  try{var m=JSON.parse(localStorage.getItem('ml_mesajlar')||'[]');m.unshift(k);localStorage.setItem('ml_mesajlar',JSON.stringify(m));}catch(x){}
+  var govde='Gönderen: '+k.ad+' ('+k.eposta+')\nTür: '+k.tur+'\n\n'+k.icerik;
+  $('#formMesaj').text('Mesajınız kaydedildi. E-posta uygulamanız açılıyor; Gönder\'e basarak temsilcimize iletebilirsiniz.');
+  window.location.href='mailto:'+'hasbekelif237@gmail.com'+'?subject='+encodeURIComponent('['+k.tur+'] '+baslik)+'&body='+encodeURIComponent(govde);
+  this.reset();
+});
+</script>
+</body>
+</html>

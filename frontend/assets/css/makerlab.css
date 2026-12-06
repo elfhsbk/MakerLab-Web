@@ -1,0 +1,169 @@
+:root{--pcb:#0B3D2E;--pcb-2:#12503d;--silk:#F2C230;--paper:#F3F5F1;--ink:#16211c;}
+body{font-family:'Poppins',sans-serif;color:var(--ink);}
+h1,h2,h3,h4,.ml-display{font-family:'Space Grotesk','Poppins',sans-serif;}
+.skip-link{position:absolute;left:-999px;top:8px;background:var(--silk);color:var(--ink);padding:8px 14px;z-index:9999}
+.skip-link:focus{left:8px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--silk);outline-offset:2px}
+.ml-logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;color:var(--pcb);line-height:80px;display:inline-block}
+.ml-logo b{background:var(--silk);padding:0 6px;margin-left:2px;border-radius:3px}
+/* Hero slider */
+.ml-hero{background:var(--pcb);color:#fff;padding:130px 0 70px;overflow:hidden}
+.ml-slide{display:flex;align-items:center;gap:40px;min-height:380px;padding:0 6%}
+.ml-slide .txt{flex:1}
+.ml-slide h2{font-size:clamp(30px,5vw,56px);font-weight:700;line-height:1.1;margin-bottom:14px}
+.ml-slide p{color:#cfe3da;max-width:46ch;font-size:16px}
+.ml-slide .fiyat{font-family:'Space Grotesk';font-size:28px;color:var(--silk);margin:14px 0 22px}
+.ml-btn{display:inline-block;background:var(--silk);color:var(--ink);font-weight:600;padding:12px 26px;border-radius:3px;transition:transform .2s}
+.ml-btn:hover{color:var(--ink);transform:translateY(-2px);text-decoration:none}
+.ml-slide .chip{flex:0 0 320px;text-align:center}
+.ml-slide .chip svg{width:100%;max-width:320px}
+.ml-hero .owl-dots{text-align:center;margin-top:20px}
+.ml-hero .owl-dot span{display:block;width:34px;height:4px;background:#ffffff55;margin:0 4px}
+.ml-hero .owl-dot.active span{background:var(--silk)}
+@media(max-width:768px){.ml-slide{flex-direction:column-reverse;text-align:left}.ml-slide .chip{flex-basis:auto;width:60%}}
+/* Ürün kartları */
+.ml-section{padding:80px 0}
+.ml-head{margin-bottom:36px}.ml-head h2{font-size:34px;font-weight:700;color:var(--pcb)}
+.ml-card{display:block;background:#fff;border:1px solid #dfe5df;border-left:5px solid var(--pcb);padding:24px;height:100%;color:var(--ink);transition:border-color .2s,transform .2s}
+.ml-card:hover{border-left-color:var(--silk);transform:translateY(-3px);color:var(--ink);text-decoration:none}
+.ml-card i{font-size:30px;color:var(--pcb);margin-bottom:14px}
+.ml-card .kat{font-size:13px;color:#4c5f56}.ml-card .p{font-family:'Space Grotesk';font-weight:700;font-size:20px;margin-top:10px}
+/* Duyurular */
+.ml-news{background:var(--paper)}
+.ml-news-item{display:flex;gap:20px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid #dfe5df;padding:18px 22px;margin-bottom:12px;cursor:pointer;transition:background .2s}
+.ml-news-item:hover{background:#fffbea}
+.ml-news-item time{flex:0 0 120px;font-size:13px;color:#4c5f56}
+.ml-news-item strong{display:block;font-family:'Space Grotesk';font-size:18px}
+.ml-news-item span{color:#4c5f56;font-size:14px}
+.ml-file{display:inline-block;margin:4px 6px 0 0;padding:6px 12px;border-radius:3px;font-size:13px;color:#fff}
+.ml-file.pdf{background:#b3261e}.ml-file.word{background:#1f5fbf}.ml-file.resim{background:var(--pcb)}
+/* Footer */
+footer{background:var(--pcb)!important;color:#cfe3da}
+footer h4,footer a{color:#fff}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---- Header düzeltmesi: 7 menü maddesi tek satıra sığsın, okunur olsun ---- */
+.header-area{background:#fff!important;box-shadow:0 1px 0 #dfe5df}
+.header-area .main-nav .nav li{padding-left:0;padding-right:0}
+.header-area .main-nav .nav li a{padding:0 10px;font-size:13px;white-space:nowrap;color:var(--ink)}
+.header-area .main-nav .nav li:hover>a,.header-area .main-nav .nav li>a.active{color:var(--pcb)!important;font-weight:600}
+.header-area .main-nav .nav li.submenu ul li a{white-space:nowrap;padding:0 18px}
+@media(max-width:1199px){.header-area .main-nav .nav li a{padding:0 7px;font-size:12px}}
+
+/* ---- Alt sayfalar ---- */
+.page-heading{background:var(--pcb)!important;background-image:none!important;color:#fff}
+.page-heading h2,.page-heading span{color:#fff!important}
+.ml-toolbar{margin-bottom:28px;align-items:center}
+.ml-toolbar .form-control{border-radius:3px;border:1px solid #b9c6bd;height:46px}
+.ml-stage{background:var(--pcb);min-height:380px;display:flex;align-items:center;justify-content:center;padding:30px}
+.ml-chip svg{width:100%;max-width:300px}
+.ml-kutu{list-style:none;padding:0;margin:0;color:#fff;font-size:17px}
+.ml-kutu li{padding:8px 0;border-bottom:1px solid #ffffff33}.ml-kutu i{color:var(--silk);margin-right:8px}
+.ml-thumbs{display:flex;gap:10px;margin-top:12px}
+.ml-thumb{border:2px solid #b9c6bd;background:#fff;padding:8px 16px;font-size:14px;cursor:pointer}
+.ml-thumb[aria-pressed="true"]{border-color:var(--pcb);background:var(--pcb);color:#fff}
+.ml-kat{font-size:13px;color:#4c5f56}
+.ml-d-baslik{font-size:32px;font-weight:700;color:var(--pcb);margin:6px 0}
+.ml-d-fiyat{font-family:'Space Grotesk';font-size:30px;font-weight:700;margin-bottom:12px}
+.ml-alt{font-size:18px;margin-top:18px}
+.ml-ozellik{padding-left:18px}.ml-ozellik li{margin-bottom:4px}
+.ml-adet{display:flex;align-items:center;gap:8px;margin:18px 0 8px}
+.ml-adet label{margin:0 8px 0 0}.ml-adet button{width:40px;height:40px;border:1px solid #b9c6bd;background:#fff;font-size:20px}
+.ml-adet input{width:70px;height:40px;text-align:center;border:1px solid #b9c6bd}
+.ml-toplam{margin-bottom:16px;font-size:18px}
+.ml-btn{border:0;cursor:pointer}
+.ml-mesaj{color:var(--pcb);font-weight:600;margin-top:10px}
+
+/* ---- Kurumsal sayfalar ---- */
+.ml-prose{max-width:70ch;font-size:17px;line-height:1.75}
+.ml-lead{font-size:21px;line-height:1.6;color:var(--pcb);max-width:60ch}
+.ml-grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:30px}
+.ml-blok{background:#fff;border:1px solid #dfe5df;border-top:5px solid var(--pcb);padding:26px}
+.ml-blok h3{font-size:20px;color:var(--pcb);margin-bottom:10px}
+.ml-blok.koyu{background:var(--pcb);color:#fff;border-top-color:var(--silk)}.ml-blok.koyu h3{color:var(--silk)}
+.ml-zaman{list-style:none;padding:0;margin:30px 0 0;border-left:4px solid var(--pcb)}
+.ml-zaman li{padding:0 0 22px 22px;position:relative}
+.ml-zaman li::before{content:"";position:absolute;left:-10px;top:6px;width:16px;height:16px;background:var(--silk);border:3px solid var(--pcb);border-radius:50%}
+.ml-zaman b{font-family:'Space Grotesk';font-size:18px;color:var(--pcb)}
+.ml-liste{padding-left:20px}.ml-liste li{margin-bottom:8px}
+.ml-kutu-bilgi{background:var(--paper);padding:24px;border-left:5px solid var(--silk)}
+.ml-iletisim .form-control{border-radius:3px;border:1px solid #b9c6bd;margin-bottom:14px}
+.ml-iletisim label{font-weight:600;font-size:14px;margin-bottom:4px}
+.ml-harita iframe{width:100%;height:420px;border:0}
+
+/* ---- Sayılarla MakerLab ---- */
+.ml-sayilar{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:40px}
+.ml-sayi{background:var(--pcb);color:#fff;padding:26px 22px;border-bottom:5px solid var(--silk)}
+.ml-sayi b{display:block;font-family:'Space Grotesk';font-size:44px;line-height:1.1;color:var(--silk)}
+.ml-sayi span{font-size:15px;color:#cfe3da}
+.ml-grafikler{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.ml-grafik{background:#fff;border:1px solid #dfe5df;padding:22px}
+.ml-grafik.genis{grid-column:1/-1}
+.ml-grafik h3{font-size:18px;color:var(--pcb);margin-bottom:4px}
+.ml-grafik p{font-size:13px;color:#4c5f56;margin-bottom:14px}
+.ml-cv{position:relative;height:320px}
+.ml-not{font-size:13px;color:#4c5f56;margin-top:24px}
+
+
+/* Ürün kartı görselleri */
+.ml-card-img {
+  width: 100%;
+  height: 210px;
+  object-fit: contain;
+  padding: 12px;
+  background: #fff;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+
+/* Ürün detay görseli */
+.ml-urun-detay-gorsel {
+  width: 100%;
+  min-height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 12px;
+  padding: 25px;
+}
+
+.ml-urun-detay-gorsel img {
+  width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+}
+
+/* Ana sayfa slider ürün görselleri */
+.ml-slider-gorsel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 16px;
+  padding: 25px;
+  overflow: hidden;
+}
+
+.ml-slider-gorsel img {
+  width: 100%;
+  max-width: 420px;
+  height: 350px;
+  object-fit: contain;
+}/* Modern MakerLab navy storefront refresh */
+:root{--pcb:#10213f;--pcb-2:#193965;--silk:#5b9cff;--paper:#f3f6fb;--ink:#17243a;--ml-border:#e1e8f2;--ml-muted:#60718b;--ml-shadow:0 14px 36px rgba(16,33,63,.09)}
+html{scroll-behavior:smooth}body{color:var(--ink);background:#fbfcfe}::selection{background:#cfe2ff;color:#10213f}
+.header-area{background:rgba(255,255,255,.96)!important;box-shadow:0 8px 28px rgba(16,33,63,.07);backdrop-filter:blur(12px)}.ml-logo{color:var(--pcb)}.ml-logo b{background:transparent;color:#397be0;padding:0}
+.header-area .main-nav .nav li a{transition:color .18s ease,background .18s ease}.header-area .main-nav .nav li:hover>a,.header-area .main-nav .nav li>a.active{color:#397be0!important}.header-area .main-nav .nav li.submenu ul{border:1px solid var(--ml-border);border-radius:14px;box-shadow:var(--ml-shadow);overflow:hidden}
+.ml-hero{position:relative;background:radial-gradient(ellipse at 78% 38%,#28548b 0%,transparent 38%),linear-gradient(120deg,#0b1830 0%,#102b50 58%,#174373 100%);padding-top:150px}.ml-hero:after{content:"";position:absolute;inset:auto -12% -180px 42%;height:300px;border-radius:50%;background:rgba(91,156,255,.12);filter:blur(55px);pointer-events:none}.ml-slide{position:relative;z-index:1}.ml-slide p{color:#d3e2f7}.ml-slide .fiyat{color:#8fc1ff}.ml-slide .chip svg{filter:drop-shadow(0 18px 26px rgba(0,0,0,.2))}
+.ml-btn{background:linear-gradient(135deg,#72b2ff,#4388ef);color:#081b35;border-radius:10px;padding:13px 23px;box-shadow:0 8px 18px rgba(49,117,213,.2);transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}.ml-btn:hover{color:#081b35;transform:translateY(-2px);box-shadow:0 12px 23px rgba(49,117,213,.28);filter:saturate(1.08)}
+.ml-section{padding:88px 0}.ml-head h2,.ml-d-baslik,.ml-blok h3,.ml-grafik h3{color:var(--pcb)}.ml-card{position:relative;border:1px solid var(--ml-border);border-radius:16px;border-left:1px solid var(--ml-border);padding:20px;box-shadow:0 5px 18px rgba(16,33,63,.035);overflow:hidden;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}.ml-card:hover{border-color:#b7d2f7;border-left-color:#4c8fe9;box-shadow:var(--ml-shadow);transform:translateY(-5px)}.ml-card-img{background:linear-gradient(145deg,#f7faff,#edf3fb);border-radius:12px}.ml-card i{color:#4388ef}.ml-card .kat,.ml-kat{color:var(--ml-muted)}
+.ml-news{background:linear-gradient(180deg,#f1f6fd,#f8faff)}.ml-news-item{border:1px solid var(--ml-border);border-radius:12px;box-shadow:0 4px 14px rgba(16,33,63,.035);transition:transform .18s ease,box-shadow .18s ease}.ml-news-item:hover{background:#fff;transform:translateY(-2px);box-shadow:0 10px 22px rgba(16,33,63,.08)}.ml-news-item time,.ml-news-item span{color:var(--ml-muted)}.ml-file.resim{background:var(--pcb-2)}
+.page-heading{background:radial-gradient(ellipse at 85% 25%,#28548b 0%,transparent 38%),linear-gradient(120deg,#0b1830,#173b67)!important;padding-top:150px;padding-bottom:55px}.ml-toolbar .form-control,.ml-iletisim .form-control{border:1px solid #d5dfed;border-radius:10px}.ml-toolbar .form-control:focus,.ml-iletisim .form-control:focus,.form-control:focus{border-color:#6fa7ef;box-shadow:0 0 0 .2rem rgba(79,140,255,.16)}
+.ml-stage{background:radial-gradient(ellipse at 50% 45%,#1c3d68,#0e1c36);border-radius:18px}.ml-urun-detay-gorsel{background:linear-gradient(145deg,#f7faff,#edf3fb)}.ml-thumb{border:1px solid var(--ml-border);border-radius:9px}.ml-thumb[aria-pressed="true"]{border-color:#4388ef;background:#173965}.ml-adet button,.ml-adet input{border-color:#d5dfed;border-radius:8px}.ml-toplam strong,.ml-d-fiyat{color:var(--pcb)}
+.ml-grid{gap:24px}.ml-blok,.ml-grafik{border:1px solid var(--ml-border);border-radius:16px;box-shadow:0 7px 24px rgba(16,33,63,.05)}.ml-blok{border-top:1px solid var(--ml-border);border-left:4px solid #5b9cff}.ml-blok.koyu{background:linear-gradient(145deg,#10213f,#1b3c67);color:#fff;border-top:1px solid #294c78}.ml-blok.koyu h3{color:#9bc6ff}.ml-sayi{background:linear-gradient(145deg,#10213f,#1a3b67);border-bottom:4px solid #5b9cff;border-radius:14px}.ml-sayi b{color:#9bc6ff}.ml-zaman{border-left-color:#b9d4f5}.ml-zaman li:before{background:#5b9cff;border-color:#fff}.ml-zaman b{color:var(--pcb)}.ml-kutu-bilgi{background:#f3f7fd;border-left-color:#5b9cff;border-radius:0 12px 12px 0}
+.ml-favorite{box-shadow:0 4px 12px rgba(16,33,63,.12)}.ml-favorite.is-favorite{background:#397be0;border-color:#397be0}
+footer{background:linear-gradient(120deg,#0a172d,#132d50)!important;color:#d1def0}footer h4,footer a{color:#fff}footer a:hover{color:#9bc6ff}
+@media(max-width:767px){.ml-hero{padding-top:120px}.ml-slide{gap:22px;min-height:0;padding:0 4% 20px}.ml-slide .chip{width:min(62%,260px)}.ml-section{padding:62px 0}.ml-head h2{font-size:28px}.page-heading{padding-top:125px}.ml-news-item{align-items:flex-start;gap:12px;padding:16px}.ml-news-item time{flex-basis:92px}.ml-grafikler{grid-template-columns:1fr}.ml-grafik.genis{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ml-card,.ml-btn,.ml-news-item{transition:none}}

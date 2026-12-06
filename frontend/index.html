@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="MakerLab: ESP32, entegre, sensör ve hazır proje kiti mağazası">
+  <meta name="author" content="Elif">
+  <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700|Space+Grotesk:500,700&display=swap" rel="stylesheet">
+  <title>MakerLab - Elektronik Komponent ve Proje Merkezi</title>
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/font-awesome.css">
+  <link rel="stylesheet" href="assets/css/templatemo-hexashop.css">
+  <link rel="stylesheet" href="assets/css/owl-carousel.css">
+  <link rel="stylesheet" href="assets/css/lightbox.css">
+  <link rel="stylesheet" href="assets/css/makerlab.css">
+</head>
+<body>
+<a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+<div id="preloader"><div class="jumper"><div></div><div></div><div></div></div></div>
+
+<!-- HEADER -->
+<header class="header-area header-sticky">
+  <div class="container"><div class="row"><div class="col-12">
+    <nav class="main-nav" aria-label="Ana menü">
+      <a href="index.html" class="logo"><span class="ml-logo">Maker<b>Lab</b></span></a>
+      <ul class="nav">
+        <li><a href="index.html" class="active">Ana Sayfa</a></li>
+        <li>
+          <a href="sepet.html">
+            Sepetim (<span class="sepet-sayac">0</span>)
+          </a>
+        </li>
+        <li class="submenu">
+          <a href="javascript:;">Ürünlerimiz</a>
+          <ul>
+            <li><a href="urunler-esp32.html">ESP32 ve Mikrodenetleyiciler</a></li>
+            <li><a href="urunler-sensorler.html">Sensörler ve Modüller</a></li>
+            <li><a href="urunler-entegreler.html">Entegreler</a></li>
+            <li><a href="urunler-kitler.html">Hazır Proje Kitleri</a></li>
+          </ul>
+        </li>
+        <li class="submenu">
+          <a href="javascript:;">Birimlerimiz</a>
+          <ul>
+            <li><a href="birim-arge.html">Ar-Ge Atölyesi</a></li>
+            <li><a href="birim-egitim.html">Eğitim Laboratuvarı</a></li>
+            <li><a href="birim-destek.html">Teknik Destek</a></li>
+          </ul>
+        </li>
+        <li><a href="hakkimizda.html">Hakkımızda</a></li>
+        <li><a href="misyon-vizyon.html">Misyon-Vizyon</a></li>
+        <li><a href="sayilarla-makerlab.html">Sayılarla MakerLab</a></li>
+        <li><a href="iletisim.html">İletişim</a></li>
+        <li><a href="siparis-takip.html">Sipariş Takibi</a></li>
+      </ul>
+      <a class="menu-trigger"><span>Menü</span></a>
+    </nav>
+  </div></div></div>
+</header>
+
+<main id="icerik">
+
+  <!-- OTOMATİK SLIDER -->
+  <section class="ml-hero" aria-label="Öne çıkan ürünler">
+    <div class="container-fluid">
+      <div class="owl-carousel" id="slider"></div>
+    </div>
+  </section>
+
+  <!-- ÖNE ÇIKAN ÜRÜNLER -->
+  <section class="ml-section">
+    <div class="container">
+      <div class="ml-head"><h2>Öne çıkan ürünler</h2></div>
+      <div class="row" id="urunler"></div>
+    </div>
+  </section>
+
+  <!-- DUYURULAR -->
+  <section class="ml-section ml-news" id="duyurular">
+    <div class="container">
+      <div class="ml-head"><h2>Duyurular ve kampanyalar</h2></div>
+      <div id="duyuruListesi"></div>
+      <div class="text-center mt-4">
+        <a class="ml-btn" href="duyurular.html">Daha fazla</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- DUYURU MODALI -->
+<div class="modal fade" id="duyuruModal" tabindex="-1" role="dialog" aria-labelledby="dmBaslik" aria-hidden="true">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="dmBaslik"></h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Kapat">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="text-muted" id="dmTarih"></p>
+        <p id="dmIcerik"></p>
+        <div id="dmDosyalar"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4">
+        <div class="first-item">
+          <h4 class="ml-display">MakerLab</h4>
+          <p>ESP32, entegre, sensör ve hazır proje kitleriyle fikirlerinizi çalışan devrelere dönüştüren elektronik mağazası ve atölyesi.</p>
+          <ul>
+            <li>Kocaeli Üniversitesi Teknoloji Fakültesi yanı, Umuttepe, İzmit / Kocaeli</li>
+            <li>hasbekelif237@gmail.com</li>
+            <li>0262 000 00 00</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-lg-2 col-6">
+        <h4>Ürünlerimiz</h4>
+        <ul>
+          <li><a href="urunler-esp32.html">ESP32</a></li>
+          <li><a href="urunler-sensorler.html">Sensörler</a></li>
+          <li><a href="urunler-entegreler.html">Entegreler</a></li>
+          <li><a href="urunler-kitler.html">Proje kitleri</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3 col-6">
+        <h4>Kurumsal</h4>
+        <ul>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="misyon-vizyon.html">Misyon-Vizyon</a></li>
+          <li><a href="duyurular.html">Duyurular</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+          <li><a href="../backend_admin/html/giris.html">Yönetici girişi</a></li>
+          <li><a href="siparis-takip.html">Sipariş Takibi</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3">
+        <h4>Bizi takip edin</h4>
+        <ul>
+          <li><a href="https://instagram.com">Instagram</a></li>
+          <li><a href="https://youtube.com">YouTube</a></li>
+          <li><a href="https://github.com">GitHub</a></li>
+          <li><a href="https://linkedin.com">LinkedIn</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-12">
+        <div class="under-footer">
+          <p>© 2026 MakerLab. Tüm hakları saklıdır.<br>Web tasarım: Elif | Şablon: TemplateMo Hexashop</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- JAVASCRIPT DOSYALARI -->
+<script src="assets/js/jquery-2.1.0.min.js"></script>
+<script src="assets/js/popper.js"></script>
+<script src="assets/js/bootstrap.min.js"></script>
+<script src="assets/js/owl-carousel.js"></script>
+<script src="assets/js/accordions.js"></script>
+<script src="assets/js/datepicker.js"></script>
+<script src="assets/js/scrollreveal.min.js"></script>
+<script src="assets/js/waypoints.min.js"></script>
+<script src="assets/js/jquery.counterup.min.js"></script>
+<script src="assets/js/imgfix.min.js"></script>
+<script src="assets/js/slick.js"></script>
+<script src="assets/js/lightbox.js"></script>
+<script src="assets/js/isotope.js"></script>
+<script src="assets/js/custom.js"></script>
+<script src="assets/js/data.js"></script>
+
+<script>
+// Hexashop scroll-spy ayarı
+$(document).off('scroll');
+</script>
+
+<script>
+// Preloader güvenlik ağı
+setTimeout(function() {
+  var p = document.getElementById('preloader');
+  if (p) {
+    p.style.display = 'none';
+  }
+}, 2500);
+
+(function() {
+
+  // Eski devre çizimi fonksiyonu
+  var chip = function(ad) {
+    return '<svg viewBox="0 0 200 200" role="img" aria-label="' + ad + ' devre görseli">'
+      + '<g stroke="#F2C230" stroke-width="6">'
+      + [40,70,100,130,160].map(function(p) {
+          return '<line x1="' + p + '" y1="14" x2="' + p + '" y2="40"/>'
+            + '<line x1="' + p + '" y1="160" x2="' + p + '" y2="186"/>'
+            + '<line x1="14" y1="' + p + '" x2="40" y2="' + p + '"/>'
+            + '<line x1="160" y1="' + p + '" x2="186" y2="' + p + '"/>';
+        }).join('')
+      + '</g>'
+      + '<rect x="40" y="40" width="120" height="120" rx="6" fill="#12503d" stroke="#F2C230" stroke-width="3"/>'
+      + '<circle cx="56" cy="56" r="5" fill="#F2C230"/>'
+      + '<text x="100" y="106" text-anchor="middle" fill="#fff" font-family="Space Grotesk" font-size="16" font-weight="700">'
+      + ad.split(' ')[0]
+      + '</text></svg>';
+  };
+
+  // SLIDER: GERÇEK ÜRÜN GÖRSELLERİ
+  $('#slider').html(
+    MAKERLAB_URUNLER.filter(function(u) {
+      return u.slider;
+    }).map(function(u) {
+
+      return '<div class="ml-slide">'
+        + '<div class="txt">'
+        + '<h2>' + u.ad + '</h2>'
+        + '<p>' + u.ozet + '</p>'
+        + '<div class="fiyat">' + mlTL(u.fiyat) + '</div>'
+        + '<a class="ml-btn" href="urun-detay.html?id=' + u.id + '">Ürünü incele</a>'
+        + '</div>'
+
+        + '<a class="chip ml-slider-gorsel" href="urun-detay.html?id=' + u.id + '" aria-label="' + u.ad + ' detayına git">'
+        + '<img src="' + (u.gorsel || '') + '" alt="' + u.ad + '">'
+        + '</a>'
+
+        + '</div>';
+
+    }).join('')
+  );
+
+  $('#slider').owlCarousel({
+    items: 1,
+    loop: true,
+    autoplay: true,
+    autoplayTimeout: 4500,
+    autoplayHoverPause: true,
+    dots: true,
+    nav: false,
+    smartSpeed: 600
+  });
+
+  // ÖNE ÇIKAN ÜRÜNLER - GERÇEK ÜRÜN GÖRSELLERİ
+  $('#urunler').html(
+    MAKERLAB_URUNLER.filter(function(u) {
+      return u.slider;
+    }).map(function(u) {
+
+      return '<div class="col-lg-3 col-md-6 mb-4">'
+        + '<a class="ml-card" href="urun-detay.html?id=' + u.id + '">'
+        + '<img class="ml-card-img" src="' + (u.gorsel || '') + '" alt="' + u.ad + '">'
+        + '<h4>' + u.ad + '</h4>'
+        + '<div class="kat">' + u.kat + '</div>'
+        + '<div class="p">' + mlTL(u.fiyat) + '</div>'
+        + '</a>'
+        + '</div>';
+
+    }).join('')
+  );
+
+  // DUYURULAR: YENİDEN ESKİYE, İLK 5
+  var liste = MAKERLAB_DUYURULAR.slice()
+    .sort(function(a,b) {
+      return b.tarih.localeCompare(a.tarih);
+    })
+    .slice(0,5);
+
+  $('#duyuruListesi').html(
+    liste.map(function(d) {
+      return '<button type="button" class="ml-news-item" data-id="' + d.id + '">'
+        + '<time datetime="' + d.tarih + '">' + mlTarih(d.tarih) + '</time>'
+        + '<div><strong>' + d.baslik + '</strong><span>' + d.ozet + '</span></div>'
+        + '</button>';
+    }).join('')
+  );
+
+  $('#duyuruListesi').on('click', '.ml-news-item', function() {
+
+    var d = MAKERLAB_DUYURULAR.filter(function(x) {
+      return x.id == $(this).data('id');
+    }.bind(this))[0];
+
+    $('#dmBaslik').text(d.baslik);
+    $('#dmTarih').text(mlTarih(d.tarih));
+    $('#dmIcerik').text(d.icerik);
+
+    var alan = $('#dmDosyalar');
+    var dosyalar = d.dosyalar || [];
+
+    alan.empty();
+
+    if (dosyalar.length > 0) {
+      alan.append('<hr><h6>Ekler</h6>');
+
+      dosyalar.forEach(function(f) {
+        if (!f.veri) return;
+
+        var link = $('<a>')
+          .addClass('ml-file ' + f.tip)
+          .attr('href', f.veri)
+          .attr('download', f.ad)
+          .text(f.ad + ' - İndir');
+
+        alan.append(link);
+        alan.append('<br>');
+      });
+    }
+
+    $('#duyuruModal').modal('show');
+  });
+
+})();
+
+</script>
+<script>
+  // Sepet sayacını güncelle
+  function sepetSayacGuncelle() {
+    var sepet = [];
+
+    try {
+      sepet = JSON.parse(localStorage.getItem('ml_sepet') || '[]');
+    } catch(e) {
+      sepet = [];
+    }
+
+    var toplamAdet = sepet.reduce(function(toplam, urun) {
+      return toplam + (parseInt(urun.adet, 10) || 0);
+    }, 0);
+
+    $('.sepet-sayac').text(toplamAdet);
+  }
+
+  $(function() {
+    sepetSayacGuncelle();
+  });
+</script>
+</body>
+</html>

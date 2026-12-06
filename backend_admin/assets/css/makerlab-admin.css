@@ -1,0 +1,20 @@
+/* Sneat renklerini MakerLab kimliğine uyarlar */
+:root,[data-bs-theme=light]{--bs-primary:#0B3D2E;--bs-primary-rgb:11,61,46;--bs-link-color:#0B3D2E;--bs-link-color-rgb:11,61,46}
+.btn-primary{--bs-btn-bg:#0B3D2E;--bs-btn-border-color:#0B3D2E;--bs-btn-hover-bg:#12503d;--bs-btn-hover-border-color:#12503d;--bs-btn-active-bg:#12503d;--bs-btn-active-border-color:#12503d;--bs-btn-disabled-bg:#0B3D2E;--bs-btn-disabled-border-color:#0B3D2E}
+.btn-outline-primary{--bs-btn-color:#0B3D2E;--bs-btn-border-color:#0B3D2E;--bs-btn-hover-bg:#0B3D2E;--bs-btn-hover-border-color:#0B3D2E;--bs-btn-active-bg:#0B3D2E}
+.bg-menu-theme .menu-inner>.menu-item.active>.menu-link{background:linear-gradient(72deg,#0B3D2E,#3E8E6B)!important;color:#fff!important}
+.bg-menu-theme .menu-inner>.menu-item.active>.menu-link .menu-icon{color:#F2C230}
+.app-brand-text{color:#0B3D2E!important;font-size:1.5rem}
+.form-check-input:checked{background-color:#0B3D2E;border-color:#0B3D2E}
+a:focus-visible,button:focus-visible,.form-control:focus-visible{outline:3px solid #F2C230;outline-offset:2px}
+.ml-giris{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F3F5F1;padding:16px}
+.ml-giris .card{width:100%;max-width:420px}
+/* Modern MakerLab navy admin theme */
+:root,[data-bs-theme=light]{--bs-primary:#173965;--bs-primary-rgb:23,57,101;--bs-link-color:#2867b2;--bs-link-color-rgb:40,103,178}
+.btn-primary{--bs-btn-bg:#173965;--bs-btn-border-color:#173965;--bs-btn-hover-bg:#24528b;--bs-btn-hover-border-color:#24528b;--bs-btn-active-bg:#102849;--bs-btn-active-border-color:#102849;--bs-btn-disabled-bg:#173965;--bs-btn-disabled-border-color:#173965}
+.btn-outline-primary{--bs-btn-color:#24528b;--bs-btn-border-color:#8eb4e4;--bs-btn-hover-bg:#173965;--bs-btn-hover-border-color:#173965;--bs-btn-active-bg:#173965}
+.bg-menu-theme .menu-inner>.menu-item.active>.menu-link{background:linear-gradient(105deg,#10213f,#24528b)!important;color:#fff!important;box-shadow:0 8px 18px rgba(16,33,63,.16)}.bg-menu-theme .menu-inner>.menu-item.active>.menu-link .menu-icon{color:#9bc6ff}
+.app-brand-text{color:#173965!important}.form-check-input:checked{background-color:#2867b2;border-color:#2867b2}
+.layout-navbar{box-shadow:0 6px 20px rgba(16,33,63,.06);border:1px solid #e2eaf4;border-radius:14px}.card{border-color:#e2eaf4;border-radius:14px;box-shadow:0 6px 22px rgba(16,33,63,.045)}.card-header{border-bottom-color:#eaf0f7}.table thead th{color:#536783;background:#f5f8fc}.form-control,.form-select{border-color:#d7e1ee;border-radius:9px}.form-control:focus,.form-select:focus{border-color:#78a8e4;box-shadow:0 0 0 .2rem rgba(40,103,178,.14)}
+.ml-giris{background:radial-gradient(ellipse at 78% 22%,#d9eaff,transparent 34%),linear-gradient(135deg,#eef3fa,#f9fbfe)}.ml-giris .card{border:1px solid #e2eaf4;box-shadow:0 22px 58px rgba(16,33,63,.12)}
+.ml-giris .app-brand-text{color:#173965!important}a:focus-visible,button:focus-visible,.form-control:focus-visible{outline:3px solid #76acfa;outline-offset:2px}
